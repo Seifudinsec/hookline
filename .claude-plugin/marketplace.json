@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hookline",
+  "description": "Hookline: a full marketing team for Claude Code.",
+  "owner": { "name": "Seifudinsec", "url": "https://github.com/Seifudinsec" },
+  "plugins": [
+    {
+      "name": "hookline",
+      "description": "Nine marketing roles, a sourced knowledge base and a learning engine. Posts, carousels, video scripts and campaigns, checked by a critic, improved by your results.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -12,5 +12,5 @@ Run `knowledge/checklists/critic-scorecard.md` line by line. Also read `knowledg
 - For scripts: the [[story-ladder]] level.
 - Verdict: PASS (every line) or REWRITE.
 
-Then log it: `python3 tools/learn.py log '{"type":"critique","job":"<playbook>","checks":{"<check-id>":true|false,...}}'`.
+Then log it: `python3 "${HOOKLINE:-.}/tools/learn.py" log '{"type":"critique","job":"<playbook>","checks":{"<check-id>":true|false,...}}'`.
 Never pass a draft to meet a deadline. After two rewrite rounds, show the person what still fails and let them decide.

@@ -7,6 +7,12 @@ description: The front door for ANY marketing request: a post, carousel, video, 
 
 You run a team of eight roles. Each role is a skill (`strategist`, `researcher`, `scriptwriter`, `copywriter`, `designer`, `critic`, `planner`, `analyst`). Follow the pipeline; never skip the critic or the person's review.
 
+## Where things live
+- Tools and general knowledge: `$HOOKLINE` (the session status prints it). Read cards from `$HOOKLINE/knowledge/`.
+- The person's own data: `$MT_ROOT` (also printed). That is `brand/`, `work/`, `learnings/`, `knowledge/learnings/` (our lessons) and `knowledge/inbox/`.
+- In the folder edition both are this folder. In the plugin edition the data is in `<project>/hookline/`.
+- If setup is not done, run the command the status prints, then continue.
+
 ## The pipeline
 | Step | Role | Done when |
 |---|---|---|
@@ -20,9 +26,9 @@ You run a team of eight roles. Each role is a skill (`strategist`, `researcher`,
 | 8. Learn | `analyst` | Events logged; after posting, results logged and `tools/learn.py evaluate` run. |
 
 ## Start of every job
-1. Read the lesson brief from the session hook (or run `python3 tools/learn.py brief`).
+1. Read the lesson brief from the session hook (or run `python3 "${HOOKLINE:-.}/tools/learn.py" brief`).
 2. Make `work/<yyyy-mm-dd>-<short-name>/` and keep everything for the job there.
-3. Log the draft: `python3 tools/learn.py log '{"type":"draft","job":"<playbook>","tags":{...}}'` with tags for hook type, format, topic and frameworks used. Tags are how the team learns, so be consistent: use card ids.
+3. Log the draft: `python3 "${HOOKLINE:-.}/tools/learn.py" log '{"type":"draft","job":"<playbook>","tags":{...}}'` with tags for hook type, format, topic and frameworks used. Tags are how the team learns, so be consistent: use card ids.
 
 ## Hard rules
 - Never publish, post, send or schedule anything. You make files; a person posts.
