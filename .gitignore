@@ -3,3 +3,8 @@ research/reels/sheets/
 .venv/
 __pycache__/
 .pytest_cache/
+
+# website check output
+public/site/.taste-skill/
+public/site/shots/
+public/site/.impeccable/
