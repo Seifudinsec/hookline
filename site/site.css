@@ -92,7 +92,6 @@ footer.closing.g2 { isolation: isolate; }
 .sky__word { display: flex; align-items: flex-end; margin-bottom: clamp(24px, 3vw, 48px); gap: clamp(16px, 2.4vw, 40px); color: #0f0f0f; text-decoration: none; margin-top: var(--s-6); }
 .sky__mark {  height: auto; flex: none; fill: #0f0f0f; transition: transform .5s var(--ease-out, ease); }
 .sky__word span {  letter-spacing: -0.055em; }
-.sky__word:hover .sky__mark { transform: translateY(-6px); }
 .sky__links a:focus-visible, .sky__legal a:focus-visible, .sky__word:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 3px; }
 @media (max-width: 639px) { .sky__links ul { flex-direction: column; } .sky__tm { display: none; } }
 .sky__pause { position: absolute; right: 0; bottom: 0; }
@@ -447,13 +446,10 @@ main > .hero.hero--centred > .wrap { height: auto; }
 /* the logo: a face, two eyes over a hook on its side; the wordmark's oo are the same eyes */
 .logo-mark { display: block; flex: none; }
 .nav__logo { gap: 10px; letter-spacing: -0.03em; font-weight: 600; --eye-fill: #fff; }
-.nav__logo .logo-mark { width: 30px; height: 30px; transition: transform .35s var(--ease-out, ease); }
-.nav__logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.nav__logo .logo-mark { width: 30px; height: 30px; }
 .sky__word { --eye-fill: #fff; align-items: center !important; }
 .sky__word .logo-mark.sky__mark { width: .86em; height: .86em; stroke: none; fill: initial; margin: 0; align-self: center; transform: translateY(.02em); }
-.sky__word:hover .logo-mark.sky__mark { transform: translateY(.02em) rotate(-6deg); }
 .sky__word span { letter-spacing: -0.045em; }
-@media (prefers-reduced-motion: reduce) { .nav__logo:hover .logo-mark, .sky__word:hover .logo-mark.sky__mark { transform: none; } }
 .sky__word { font-size: 21cqi; }
 /* nav: cream word on dark, so the eyes get dark pupils on white, like the mark */
 .nav__logo { --eye-fill: #fff; --eye-pupil: #0f0f0f; }
@@ -462,3 +458,6 @@ main > .hero.hero--centred > .wrap { height: auto; }
 .loop:not(.is-live) *, .loop:not(.is-live) { animation-play-state: paused !important; }
 .loop.is-reset *, .loop.is-reset { animation: none !important; }
 .h1-mark { display: inline-block; width: .82em; height: .82em; vertical-align: -0.1em; margin-right: .06em; }
+
+/* the logo holds still on hover (the old footer mark lifted; this one doesn't) */
+.sky__word .sky__mark { transform: translateY(.02em); transition: none; }
