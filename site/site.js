@@ -54,12 +54,14 @@ if (win) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(5);
   else {
     win.classList.add('js-jobline');
-    let k = 0, held = 0; show(0);
-    setInterval(() => {
+    let k = 0, held = 0, t = 0; show(0);
+    const tick = () => {
       if (document.hidden) return;
       if (k < 5) show(++k);
       else if (++held > 4) { k = 0; held = 0; show(0); }
-    }, 1300);
+    };
+    // only while it's on screen; it carries on from where it paused
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(tick, 1300); }, { threshold: .2 }).observe(win);
   }
 }
 
@@ -92,3 +94,12 @@ seqs.forEach((box, n) => {
   const step = () => { k = k >= cycle ? -1 : k + 1; bits.forEach(b => b.classList.toggle('is-on', +b.dataset.s <= k)); };
   new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) { setTimeout(step, n * 350); t = setInterval(() => !document.hidden && step(), 850); } }, { threshold: .3 }).observe(box);
 });
+
+// the learning loop: its 7 s cycle starts from the top when you reach it and rests off screen
+const loop = document.querySelector('.loop');
+if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { loop.classList.add('is-reset'); void loop.offsetWidth; loop.classList.remove('is-reset'); loop.classList.add('is-live'); }
+    else loop.classList.remove('is-live');
+  }, { threshold: .35 }).observe(loop);
+}

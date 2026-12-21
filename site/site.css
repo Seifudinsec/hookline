@@ -457,3 +457,8 @@ main > .hero.hero--centred > .wrap { height: auto; }
 .sky__word { font-size: 21cqi; }
 /* nav: cream word on dark, so the eyes get dark pupils on white, like the mark */
 .nav__logo { --eye-fill: #fff; --eye-pupil: #0f0f0f; }
+
+/* the learning loop plays only on screen, from the top each time you arrive */
+.loop:not(.is-live) *, .loop:not(.is-live) { animation-play-state: paused !important; }
+.loop.is-reset *, .loop.is-reset { animation: none !important; }
+.h1-mark { display: inline-block; width: .82em; height: .82em; vertical-align: -0.1em; margin-right: .06em; }
