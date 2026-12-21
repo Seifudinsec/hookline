@@ -455,3 +455,5 @@ main > .hero.hero--centred > .wrap { height: auto; }
 .sky__word span { letter-spacing: -0.045em; }
 @media (prefers-reduced-motion: reduce) { .nav__logo:hover .logo-mark, .sky__word:hover .logo-mark.sky__mark { transform: none; } }
 .sky__word { font-size: 21cqi; }
+/* nav: cream word on dark, so the eyes get dark pupils on white, like the mark */
+.nav__logo { --eye-fill: #fff; --eye-pupil: #0f0f0f; }

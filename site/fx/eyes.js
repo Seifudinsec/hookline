@@ -13,7 +13,7 @@ function eye(weight) {
   svg.setAttribute('viewBox', '0 0 59.7 53');
   svg.setAttribute('class', 'eye');
   svg.innerHTML = `<ellipse cx="29.87" cy="26.5" rx="${rx}" ry="${ry}" style="fill: var(--eye-fill, none)" stroke="currentColor" stroke-width="${stroke}"/>`
-    + `<g class="eye__lid"><circle class="eye__pupil" cx="29.87" cy="26.5" r="${weight >= 600 ? 8.2 : 7.4}" fill="currentColor"/></g>`;
+    + `<g class="eye__lid"><circle class="eye__pupil" cx="29.87" cy="26.5" r="${weight >= 600 ? 8.2 : 7.4}" style="fill: var(--eye-pupil, currentColor)"/></g>`;
   svg.dataset.travel = String(Math.min(rx, ry) - stroke / 2 - (weight >= 600 ? 8.2 : 7.4) - 2.2);
   return svg;
 }
