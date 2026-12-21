@@ -6,7 +6,7 @@ A full marketing team that lives in a folder. Open it in Claude Code, say what y
 you ask -> strategist -> researcher -> writer / scriptwriter / designer -> critic -> you approve -> you post -> results -> the team learns
 ```
 
-It's built on what proven marketers teach (Byron Sharp, Binet and Field, April Dunford, Eugene Schwartz, Ann Handley, SparkToro, Wynter, Hormozi and short-form creators), summarised in our own words with credit, in a knowledge base of 144 cards.
+It's built on what proven marketers teach (Byron Sharp, Binet and Field, April Dunford, Eugene Schwartz, Ann Handley, SparkToro, Wynter, Hormozi and short-form creators), summarised in our own words with credit, in a knowledge base of 141 cards.
 
 ## What it does
 | You want | You get |
@@ -19,9 +19,15 @@ It's built on what proven marketers teach (Byron Sharp, Binet and Field, April D
 | To teach it something | Drop in a video, PDF, article or link; it studies it and adds what's useful |
 
 ## How to get it
-1. Install [Claude Code](https://claude.com/claude-code) and Python 3.10 or newer.
-2. Clone this repository and open the folder in Claude Code.
-3. Say **hi**. Claude runs `./setup.sh` for you (about 2 minutes, plus an optional 500 MB for learning from videos).
+You need [Claude Code](https://claude.com/claude-code) and Python 3.10 or newer.
+
+**As a plugin** (the team in any project you open):
+```
+/plugin install hookline --marketplace Seifudinsec/hookline
+```
+On Claude Code older than 2.1.275, use two commands: `/plugin marketplace add Seifudinsec/hookline`, then `/plugin install hookline@hookline`. Open your project and say **hi**. Claude offers to run setup, which makes a `hookline/` folder in the project for your brand, jobs, results and lessons. Plugin updates never touch that folder.
+
+**As a folder** (one repository for the whole team): clone this repository, open it in Claude Code and say **hi**. Claude runs `./setup.sh` for you (about 2 minutes, plus an optional 500 MB for learning from videos).
 
 Full walkthrough: [docs/USER-GUIDE.md](docs/USER-GUIDE.md).
 
