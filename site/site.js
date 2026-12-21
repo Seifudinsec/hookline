@@ -18,7 +18,8 @@ let here = null, hover = null;
 const place = a => {
   if (!a) { glow.classList.remove('is-on'); return; }
   const r = a.getBoundingClientRect(), b = bar.getBoundingClientRect();
-  glow.style.width = r.width + 'px'; glow.style.transform = `translateX(${r.left - b.left}px)`; glow.classList.add('is-on');
+  const k = b.width / bar.offsetWidth || 1; // the bar is scaled once you scroll
+  glow.style.width = r.width / k + 'px'; glow.style.transform = `translateX(${(r.left - b.left) / k}px)`; glow.classList.add('is-on');
 };
 words.forEach(a => { a.addEventListener('pointerenter', () => { hover = a; place(a); }); a.addEventListener('focus', () => place(a)); });
 links.addEventListener('pointerleave', () => { hover = null; place(here); });

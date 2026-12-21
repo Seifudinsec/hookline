@@ -218,8 +218,8 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .nav > .nav__bar { pointer-events: auto; position: relative; width: min(1120px, calc(100% - 32px)); max-width: none; margin: 0 auto; height: 60px; padding: 0 8px 0 18px; gap: var(--s-4);
   border-radius: 16px; background: rgb(22 14 11 / .74); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
   border: 1px solid rgb(255 255 255 / .09); box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 18px 40px -18px rgb(0 0 0 / .7);
-  transition: height .3s var(--ease-out, ease), width .3s var(--ease-out, ease), background-color .3s; }
-.nav.is-scrolled > .nav__bar { height: 54px; width: min(1040px, calc(100% - 32px)); background: rgb(16 12 10 / .86); }
+  transform-origin: 50% 0; transition: scale .3s var(--ease-out, ease), background-color .3s; }
+.nav.is-scrolled > .nav__bar { scale: .97; background: rgb(16 12 10 / .86); }
 .nav__logo { font-size: 20px; gap: 8px; color: #f4f1ec; }
 .nav__logo .hook--nav { width: auto; height: 21px; stroke-width: 3.4; margin: 0; }
 .nav__links { position: static; flex: 1; justify-content: center; gap: 2px; height: 100%; align-items: center; }
@@ -246,7 +246,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 @media (max-width: 1023px) {
   .nav { top: 10px; }
   .nav > .nav__bar { width: calc(100% - 20px); height: 56px; padding: 0 6px 0 14px; }
-  .nav.is-scrolled > .nav__bar { width: calc(100% - 20px); height: 56px; }
+  .nav.is-scrolled > .nav__bar { scale: 1; }
   .nav__gh { display: none !important; }
   .nav__toggle { border-color: rgb(255 255 255 / .14); border-radius: 10px; }
   .nav.is-open .nav__links { top: 76px; left: 10px; right: 10px; bottom: 10px; border-radius: 16px; background: #120d0b; border: 1px solid rgb(255 255 255 / .09); justify-content: flex-start; align-items: stretch; }
