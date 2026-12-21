@@ -62,3 +62,33 @@ if (win) {
     }, 1300);
   }
 }
+
+// the team: a relay that follows one LinkedIn post through the roles, only while it's on screen
+const roles = document.querySelector('.roles');
+if (roles && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const say = roles.querySelector('[data-now]'), card = c => roles.querySelector(`[data-role="${c}"]`);
+  const path = [['FD', 'Front door: two quick questions about the post'], ['ST', 'Strategist: who it’s for and the one message'], ['RE', 'Researcher: four sources, each dated'], ['CO', 'Copywriter: the draft and three other openings'], ['CR', 'Critic: fails round one, passes round two'], ['', 'Your turn: approve, edit or reject'], ['AN', 'Analyst: a week later, your results become lessons']];
+  let k = -1, t = null;
+  const tick = () => {
+    k = (k + 1) % (path.length + 1);
+    roles.querySelectorAll('.role').forEach(r => r.classList.remove('is-now', 'is-done'));
+    if (k === path.length) { roles.classList.remove('is-playing'); say.textContent = 'Follow one job: a LinkedIn post'; return; }
+    roles.classList.add('is-playing');
+    path.slice(0, k).forEach(([c]) => c && card(c).classList.add('is-done'));
+    const [c, text] = path[k]; if (c) card(c).classList.add('is-now');
+    say.textContent = text;
+  };
+  new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) t = setInterval(() => !document.hidden && tick(), 1800); }, { threshold: .25 }).observe(roles);
+}
+
+// install windows: each plays its lines in order, holds, then starts again
+const seqs = [...document.querySelectorAll('[data-seq]')];
+const cycle = Math.max(...seqs.map(b => Math.max(...[...b.querySelectorAll('[data-s]')].map(x => +x.dataset.s)))) + 4; // one length for all, so they restart together
+seqs.forEach((box, n) => {
+  const bits = [...box.querySelectorAll('[data-s]')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.classList.add('js-seq');
+  let k = -1, t = null;
+  const step = () => { k = k >= cycle ? -1 : k + 1; bits.forEach(b => b.classList.toggle('is-on', +b.dataset.s <= k)); };
+  new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) { setTimeout(step, n * 350); t = setInterval(() => !document.hidden && step(), 850); } }, { threshold: .3 }).observe(box);
+});

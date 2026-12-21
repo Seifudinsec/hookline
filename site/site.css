@@ -369,3 +369,61 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .role__get span { display: block; font: 500 11.5px/1.4 var(--font-mono); color: #dafa9c; margin-bottom: 2px; letter-spacing: .02em; }
 @media (max-width: 1023px) { .roles__cols { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .role { transition: none; } .role:hover { transform: none; } }
+
+/* team: a relay that follows one job through the roles */
+#team { padding-bottom: clamp(112px, 11vw, 176px); }
+.roles__now { justify-self: center; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 6px; padding: 8px 14px; border-radius: 99px; background: rgb(15 15 15 / .6); border: 1px solid rgb(255 255 255 / .12); font: 500 13px/1.3 var(--font-mono); color: #f4f1ec; min-height: 36px; }
+.roles__dot { width: 8px; height: 8px; border-radius: 50%; background: #dafa9c; box-shadow: 0 0 0 4px rgb(218 250 156 / .18); }
+.roles.is-playing .role { opacity: .55; }
+.roles.is-playing .role.is-done { opacity: .85; }
+.roles.is-playing .role.is-done header::after { content: ""; margin-left: auto; width: 18px; height: 18px; border-radius: 50%; background: #dafa9c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.4 2.6 2.6 5.4-5.8' fill='none' stroke='%230f0f0f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.roles.is-playing .role.is-now { opacity: 1; border-color: #dafa9c; box-shadow: 0 0 0 3px rgb(218 250 156 / .16), 0 24px 50px -24px rgb(0 0 0 / .8); transform: translateY(-3px); }
+.roles.is-playing .role.is-now header::after { content: ""; margin-left: auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #dafa9c; border-right-color: transparent; animation: jl-spin .8s linear infinite; }
+.role { transition: transform .35s var(--ease-out, ease), border-color .35s, opacity .35s, box-shadow .35s; }
+.roles__door .role { border-color: rgb(255 255 255 / .1); }
+@media (prefers-reduced-motion: reduce) { .roles.is-playing .role { opacity: 1; } }
+
+/* install: three steps on a line, each with a window that plays through */
+#install { padding-top: clamp(112px, 11vw, 176px); }
+.isteps { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); position: relative; }
+.isteps::before { content: ""; position: absolute; top: 20px; left: 20px; right: calc((100% - 2 * clamp(20px, 2.4vw, 32px)) / 3 - 20px); height: 1px; background: linear-gradient(90deg, #dafa9c, rgb(218 250 156 / .15)); }
+.istep { position: relative; display: flex; flex-direction: column; color: #f4f1ec; }
+.istep__n { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #dafa9c; color: #0f0f0f; font: 600 16px/1 var(--font-display); box-shadow: 0 0 0 6px #0f0f0f; margin-bottom: 20px; }
+.istep h3 { margin: 0 0 8px; font: 600 22px/1.25 var(--font-display); letter-spacing: -0.015em; color: #fff; }
+.istep > p { margin: 0 0 16px; font-size: 16px; line-height: 1.55; color: rgb(244 241 236 / .82); max-width: 40ch; }
+.istep .istep__cmd { margin: 0 0 16px; height: 48px; }
+.iw { margin-top: auto; border-radius: 14px; overflow: hidden; background: #17191c; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .85); font-size: 13.5px; }
+.iw__bar { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); color: #c9ced3; font-size: 13px; }
+.iw__body { display: grid; align-content: start; gap: 8px; padding: 16px; height: 300px; }
+.iw__body > * { margin: 0; }
+.iw__cmd { font: 500 13px/1.4 var(--font-mono); color: #f4e6da; display: flex; gap: 8px; }
+.iw__p { color: #dafa9c; }
+.iw__ok { display: flex; align-items: center; gap: 8px; color: #e4e7ea; }
+.iw__ok svg { width: 18px; height: 18px; flex: none; padding: 2px; border-radius: 50%; background: #dafa9c; fill: none; stroke: #0f0f0f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iw__note { margin-top: 6px !important; padding: 10px 12px; border-radius: 10px; background: rgb(218 250 156 / .08); border: 1px solid rgb(218 250 156 / .25); color: #f4f1ec; }
+.iw__note b { color: #dafa9c; }
+.iw__me { justify-self: end; max-width: 85%; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: #f2f2f0; color: #121314; line-height: 1.4; }
+.iw__bot { max-width: 92%; padding: 8px 12px; border-radius: 4px 14px 14px 14px; background: #262a30; color: #e9ecee; line-height: 1.45; }
+.iw__ready { display: inline-flex; justify-self: start; padding: 6px 10px; border-radius: 8px; background: #dafa9c; color: #0f0f0f; font: 600 12.5px/1 var(--font-mono); }
+.iw__file { padding: 10px 12px; border-radius: 10px; border: 1px dashed rgb(255 255 255 / .22); color: #e4e7ea; line-height: 1.45; }
+.iw__file span { display: block; font: 500 12px/1.4 var(--font-mono); color: #f7b48a; margin-bottom: 2px; }
+.iw__acts { display: flex; gap: 8px; }
+.iw__acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #dafa9c; color: #0f0f0f; }
+.iw__acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+.js-seq [data-s] { opacity: 0; transform: translateY(5px); transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.js-seq [data-s].is-on { opacity: 1; transform: none; }
+.iw__type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+.js-seq .iw__cmd.is-on .iw__type { animation: iw-type 1s steps(24) both; }
+@keyframes iw-type { from { width: 0; } to { width: 24ch; } }
+@media (max-width: 1023px) {
+  .isteps { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .isteps::before { top: 20px; bottom: 0; left: 20px; right: auto; width: 1px; height: auto; background: linear-gradient(#dafa9c, rgb(218 250 156 / .1)); }
+  .istep { padding-left: 60px; }
+  .istep__n { position: absolute; left: 0; top: 0; margin: 0; }
+  .iw__body { height: 280px; }
+}
+.istep .cmdbox__c { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); font-size: 12.5px; }
+/* the team grew past one screen: it sizes to its cards, with room before Install */
+main > #team { height: auto; min-height: 100svh; padding-bottom: clamp(120px, 12vw, 184px); }
+main > #team > .wrap { height: auto; }
+main > #install { padding-top: clamp(96px, 9vw, 140px); }
