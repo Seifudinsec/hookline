@@ -44,7 +44,7 @@ void main(){
           + (noise(q * 3.1 - vec2(flow * 0.7, flow)) - 0.5) * warp * 0.45;
   float x = dot(q - vec2(aspect * 0.5, 0.5), dir) / (0.5 * (aspect * abs(dir.x) + abs(dir.y))) * 0.5 + 0.5 + w;
   vec3 col = ramp(x);
-  col += (hash(gl_FragCoord.xy + fract(t) * 91.0) - 0.5) * grain;
+  col += (hash(gl_FragCoord.xy) - 0.5) * grain;  // fixed grain: a texture, not a flicker
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -57,7 +57,7 @@ function mount(el) {
   const own = el.tagName === 'CANVAS';
   const cv = own && !o.bake ? el : document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
-  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: !!o.bake });
   if (!gl) return;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
