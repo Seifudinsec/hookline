@@ -40,3 +40,24 @@ const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 addEventListener('resize', () => place(hover || here));
 bar.addEventListener('transitionend', e => { if (e.target === bar) place(hover || here); });
+
+// hero window: the job moves along the team one step at a time, waits on you, then starts again
+const win = document.querySelector('.hero__window');
+if (win) {
+  const rows = [...win.querySelectorAll('.jobline li:not(.jobline__h)')], said = [...win.querySelectorAll('.d-role, .d-yours')];
+  const at = el => +getComputedStyle(el).getPropertyValue('--i');
+  const show = k => {
+    rows.forEach(r => { const i = at(r); r.classList.toggle('is-on', i < k); r.classList.toggle('is-now', i === k); });
+    said.forEach(m => m.classList.toggle('is-on', at(m) <= k));
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) show(5);
+  else {
+    win.classList.add('js-jobline');
+    let k = 0, held = 0; show(0);
+    setInterval(() => {
+      if (document.hidden) return;
+      if (k < 5) show(++k);
+      else if (++held > 4) { k = 0; held = 0; show(0); }
+    }, 1300);
+  }
+}

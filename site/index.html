@@ -54,7 +54,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
 <link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <!-- type: software (a developer tool: a Claude Code plugin)
@@ -133,23 +133,20 @@
         <div class="btn-row hero-cmd"><div class="cmdbox"><span class="cmdbox__p" aria-hidden="true">&gt;</span><code class="cmdbox__c">/plugin install hookline --marketplace Seifudinsec/hookline</code><button type="button" class="cmdbox__copy" data-copy="/plugin install hookline --marketplace Seifudinsec/hookline" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H4A2.5 2.5 0 0 0 1.5 4v5A1.5 1.5 0 0 0 3 10.5h.2"/></svg></button></div><a class="btn btn--secondary" href="https://github.com/Seifudinsec/hookline">See the code on GitHub</a></div>
       </div>
       <span id="hero-pause" class="g-hero-pause"></span>
-      <div class="hero__window pg-host" role="img" aria-label="Hookline in Claude Code, reporting a LinkedIn post that passed the critic with four sources">
+      <div class="hero__window pg-host" role="img" aria-label="One job in Claude Code: you ask for a LinkedIn post, the strategist sets the angle, the researcher finds four dated sources, the copywriter drafts it with three other openings, the critic fails it once and passes it, and you approve or edit.">
         <div class="pg" data-pg='{"colors":["#f7f5f2","#f0502a","#e8459a","#d08be8","#b7d2e5"],"cells":28,"angle":160}'></div>
         <div class="ly-piece d-win d-win--dark" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Claude Code</b> · acme-marketing</span><span class="sp"></span><span>Hookline 0.2.0</span></div>
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Claude Code</b> · your project</span><span class="sp"></span><span>Hookline 0.2.0</span></div>
           <div class="d-win__body">
-            <div class="inbox">
-              <div class="q">Jobs</div>
-              <div class="t is-on"><i style="background:#dafa9c">LI</i><b>LinkedIn post</b><time>today</time><span>Invoicing launch for finance leads</span></div>
-              <div class="t"><i style="background:#9fd3b5">VS</i><b>Video script</b><time>Mon</time><span>Brief checked, ready to record</span></div>
-              <div class="t"><i style="background:#a9c4f0">PL</i><b>January plan</b><time>Fri</time><span>12 posts, 2 planned tests</span></div>
-            </div>
+            <ol class="jobline">
+              <li class="jobline__h">This job, step by step</li>
+              <li style="--i:0"><i style="background:#dafa9c">FD</i><b>Front door</b><span>Brief, 2 questions</span><em aria-hidden="true"></em></li><li style="--i:1"><i style="background:#f7b48a">ST</i><b>Strategist</b><span>The angle</span><em aria-hidden="true"></em></li><li style="--i:2"><i style="background:#a9c4f0">RE</i><b>Researcher</b><span>4 dated sources</span><em aria-hidden="true"></em></li><li style="--i:3"><i style="background:#9fd3b5">CO</i><b>Copywriter</b><span>Draft and 3 hooks</span><em aria-hidden="true"></em></li><li style="--i:4"><i style="background:#f29ac4">CR</i><b>Critic</b><span>Passed on round 2</span><em aria-hidden="true"></em></li><li style="--i:5"><i style="background:#ffffff">YOU</i><b>You</b><span>Approve or edit</span><em aria-hidden="true"></em></li>
+            </ol>
             <div class="convo">
-              <div class="d-chat" data-ly-steps="900">
+              <div class="d-chat d-chat--team">
                 <div class="d-msg d-msg--me">A LinkedIn post for finance leads about our new invoicing feature</div>
-                <div class="d-tool" data-step>Strategist, researcher, copywriter and critic at work</div>
-                <div class="d-msg d-msg--bot" data-step>The draft passed the critic on the second round. Three other hooks and four dated sources are in the job folder.<small>Critic: pass</small></div>
-                <div class="acts" data-step><span>Approve</span><span>Edit</span></div>
+                <div class="d-role" style="--i:1"><i style="background:#f7b48a">ST</i><div><b>Strategist</b><p>For finance leads who chase 40 or more invoices a month. One message: the invoices chase themselves.</p></div></div><div class="d-role" style="--i:2"><i style="background:#a9c4f0">RE</i><div><b>Researcher</b><p>Four sources, each with a link and a year. The two-days-a-month figure is from a 2025 survey.</p></div></div><div class="d-role" style="--i:3"><i style="background:#9fd3b5">CO</i><div><b>Copywriter</b><p>Draft ready, plus three other openings: a question, a number and a customer's own words.</p></div></div><div class="d-role" style="--i:4"><i style="background:#f29ac4">CR</i><div><b>Critic</b><p>Round 1 failed: “the best tool for modern teams” could be anyone's line. Round 2 passed.</p></div></div>
+                <div class="d-yours" style="--i:5"><span class="d-yours__l">Your call</span><div class="acts"><span>Approve</span><span>Edit</span><span>Reject</span></div></div>
               </div>
             </div>
           </div>
@@ -162,66 +159,18 @@
     <canvas class="pg-ground g-team" aria-hidden="true" data-pg='{"colors":["#4a1a0a","#f0502a","#e8459a","#f7a27a","#f0502a"],"cells":0,"angle":20,"warp":0.5,"grain":0.05,"res":0.4,"bake":true}'></canvas>
     <div class="wrap">
       <div class="grid">
-        <div class="span-6 sec-head"><p class="eyebrow">01 &nbsp;The team</p><h2 id="team-h">Every marketing job in one folder</h2></div>
+        <div class="span-6 sec-head"><p class="eyebrow">01 &nbsp;The team</p><h2 id="team-h">Nine roles, each with one job</h2></div>
         <div class="span-5 start-8 stack-4 sec-lead">
-          <p>The strategist sets the angle, the researcher finds sources, a writer drafts and the critic marks what fails before you read a word.</p>
+          <p>You talk to the front door. It passes your request along the line, and you only see a draft once the critic has passed it.</p>
           <a class="link" href="docs.html">Read the user guide</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Hookline's job list beside a draft LinkedIn post with the critic's notes on a missing source and a vague claim" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Drafting" data-work="With critic" data-done="Approved">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Hookline <i>/</i> <b>Jobs</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Jobs<em>9</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Waiting<em>2</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Approved</span>
-                <span class="ui-win__label">Playbooks</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Posts</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Video</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Job</span><span>Subject</span><span>Status</span><span>Age</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LI</span><span class="ui-win__who">LinkedIn post</span><span class="ui-win__sub">Invoicing launch · 3 hooks</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">2m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CA</span><span class="ui-win__who">Carousel</span><span class="ui-win__sub">Five signs month-end is late</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">1h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VS</span><span class="ui-win__who">Video script</span><span class="ui-win__sub">45-second explainer · brief</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">3h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CP</span><span class="ui-win__who">Campaign</span><span class="ui-win__sub">Q1 pricing launch</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">5h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">EM</span><span class="ui-win__who">Email</span><span class="ui-win__sub">Webinar invitation</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">1d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LI</span><span class="ui-win__who">LinkedIn post</span><span class="ui-win__sub">Customer story, with consent</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">2d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LM</span><span class="ui-win__who">Lead magnet</span><span class="ui-win__sub">Month-end checklist</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">3d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CA</span><span class="ui-win__who">Carousel</span><span class="ui-win__sub">Payment terms explained</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">4d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">VS</span><span class="ui-win__who">Video script</span><span class="ui-win__sub">Founder intro, 60 seconds</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">6d</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-doc" data-ui="doc">
-            <article class="ui-doc__page">
-              <div class="ui-doc__label">LinkedIn post, draft 2</div>
-              <div class="ui-doc__title">Invoicing launch for finance leads</div>
-              <div class="ui-doc__text">Month-end shouldn't depend on chasing 40 unpaid invoices by email.</div>
-              <div class="ui-doc__text">Finance teams lose <mark class="ui-doc__mark is-on">two days a month</mark> to payment follow-ups. Our new invoicing sends the reminders for you and marks each one paid when the money lands.</div>
-              <div class="ui-doc__text">Set your terms once. <mark class="ui-doc__mark" data-kind="Swap test" data-msg="Any rival could say this. Name what only we do." data-where="Critic scorecard, check 3">The best tool for modern teams</mark> now does the chasing too.</div>
-              <div class="ui-doc__text">Try it on your next billing run and see what you get back by the 5th.</div>
-              <div class="ui-doc__text">Which part of month-end costs your team the most time?</div>
-              <div class="ui-doc__text">Three other hooks are in the job folder: a question, a number and a customer's words.</div>
-              <div class="ui-doc__text">Sources: four, each with its link and year, in sources.md.</div>
-            </article>
-            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Source</span></div>
-              <div class="ui-doc__msg" data-doc-msg>This figure needs a dated source, or it comes out.</div>
-              <div class="ui-doc__where" data-doc-where>Critic scorecard, check 4</div>
-            </aside>
-          </div>
+      <div class="roles">
+        <div class="roles__door"><article class="role"><header><i style="background:#dafa9c">FD</i><h3>Front door</h3></header><p>The one you talk to. It asks up to three questions, then runs the job through the team in order and keeps the rules.</p><p class="role__get"><span>You get</span>A clear brief and one place to talk</p></article><span class="roles__you">You talk to this one</span></div>
+        <div class="roles__cols">
+          <div class="roles__col"><p class="roles__g"><span>1</span>Plan<em>what to say and why</em></p><article class="role"><header><i style="background:#f7b48a">ST</i><h3>Strategist</h3></header><p>Decides who it's for, what they already believe and the one message to land.</p><p class="role__get"><span>You get</span>The angle in five lines, for your yes</p></article><article class="role"><header><i style="background:#a9c4f0">RE</i><h3>Researcher</h3></header><p>Finds a dated source for every claim and studies anything new you give it.</p><p class="role__get"><span>You get</span>A sources file with links and years</p></article><article class="role"><header><i style="background:#c9b8f0">PL</i><h3>Planner</h3></header><p>Builds calendars and series, with a test built into each month.</p><p class="role__get"><span>You get</span>A month of posts with two planned tests</p></article></div>
+          <div class="roles__col"><p class="roles__g"><span>2</span>Make<em>the drafts</em></p><article class="role"><header><i style="background:#9fd3b5">CO</i><h3>Copywriter</h3></header><p>Writes posts, captions, emails and pages in your brand's voice.</p><p class="role__get"><span>You get</span>A draft plus three other openings</p></article><article class="role"><header><i style="background:#f0d48a">SC</i><h3>Scriptwriter</h3></header><p>Writes video scripts and a brief your video maker can shoot from.</p><p class="role__get"><span>You get</span>A script and a checked video brief</p></article><article class="role"><header><i style="background:#f7a27a">DE</i><h3>Designer</h3></header><p>Plans carousels, covers and what to film, slide by slide.</p><p class="role__get"><span>You get</span>A carousel brief ready to build</p></article></div>
+          <div class="roles__col"><p class="roles__g"><span>3</span>Check<em>before and after it goes out</em></p><article class="role"><header><i style="background:#f29ac4">CR</i><h3>Critic</h3></header><p>Scores every draft against a fixed scorecard and sends failures back before you see them.</p><p class="role__get"><span>You get</span>Pass or fail, check by check</p></article><article class="role"><header><i style="background:#b7d2e5">AN</i><h3>Analyst</h3></header><p>Logs your post results and turns what works into lessons for the next job.</p><p class="role__get"><span>You get</span>Lesson cards with a confidence level</p></article></div>
         </div>
       </div>
     </div>
@@ -420,6 +369,6 @@
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="fx/pixel-gradient.js"></script>
 <script type="module" src="fx/eyes.js"></script>
-<script type="module" src="site.js"></script>
+<script type="module" src="site.js?v=4"></script>
 </body>
 </html>
