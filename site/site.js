@@ -67,12 +67,12 @@ if (win) {
 const roles = document.querySelector('.roles');
 if (roles && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const say = roles.querySelector('[data-now]'), card = c => roles.querySelector(`[data-role="${c}"]`);
-  const path = [['FD', 'Front door: two quick questions about the post'], ['ST', 'Strategist: who it’s for and the one message'], ['RE', 'Researcher: four sources, each dated'], ['CO', 'Copywriter: the draft and three other openings'], ['CR', 'Critic: fails round one, passes round two'], ['', 'Your turn: approve, edit or reject'], ['AN', 'Analyst: a week later, your results become lessons']];
+  const path = [['FD', 'Front door: three quick questions about the launch'], ['ST', 'Strategist: who it\u2019s for and the one message'], ['RE', 'Researcher: a dated source for every claim'], ['PL', 'Planner: four weeks of posts, with one test'], ['CO', 'Copywriter: the posts and the launch email'], ['SC', 'Scriptwriter: a 45-second video script and its brief'], ['DE', 'Designer: the carousel, slide by slide'], ['CR', 'Critic: checks every piece, sends two back'], ['', 'Your turn: approve, edit or reject'], ['AN', 'Analyst: a week later, your results become lessons']];
   let k = -1, t = null;
   const tick = () => {
     k = (k + 1) % (path.length + 1);
     roles.querySelectorAll('.role').forEach(r => r.classList.remove('is-now', 'is-done'));
-    if (k === path.length) { roles.classList.remove('is-playing'); say.textContent = 'Follow one job: a LinkedIn post'; return; }
+    if (k === path.length) { roles.classList.remove('is-playing'); say.textContent = 'Follow one job: a product launch campaign'; return; }
     roles.classList.add('is-playing');
     path.slice(0, k).forEach(([c]) => c && card(c).classList.add('is-done'));
     const [c, text] = path[k]; if (c) card(c).classList.add('is-now');
