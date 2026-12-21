@@ -427,3 +427,8 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 main > #team { height: auto; min-height: 100svh; padding-bottom: clamp(120px, 12vw, 184px); }
 main > #team > .wrap { height: auto; }
 main > #install { padding-top: clamp(96px, 9vw, 140px); }
+/* install windows float on the pixel-gradient panels */
+.iw-frame { margin-top: auto; padding: 28px 24px 0; border-radius: 16px; overflow: hidden; }
+.iw-frame .iw { margin-top: 0; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 24px 50px -20px rgb(40 10 20 / .6); }
+.iw-frame .iw__body { height: 272px; }
+@media (max-width: 1023px) { .iw-frame .iw__body { height: 260px; } }
