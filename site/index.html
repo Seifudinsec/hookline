@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="painting" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hookline: a marketing team plugin for Claude Code</title>
+<meta name="description" content="Nine marketing roles in one Claude Code plugin: they draft posts, carousels, video scripts and campaigns, check every draft, and learn from your post results.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hookline: a marketing team plugin for Claude Code">
+<meta property="og:description" content="Nine marketing roles that draft, check every draft and learn from your post results. Free and open source.">
+<meta property="og:image" content="https://seifudinsec.github.io/hookline/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://seifudinsec.github.io/hookline/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+/* the hero window: a Claude Code session, its job list beside the exchange */
+.hero__window { background: #0f0f0f; }
+.d-win { border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); }
+.d-win--dark { background: #17191c; color: #eceef0; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+.d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa0a6; }
+.d-win__bar b { color: #eceef0; font-weight: 500; } .d-win__bar .sp { flex: 1; }
+.d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
+.d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+.inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #a3a9af; font-size: 13px; }
+.inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+.inbox .t.is-on { background: rgb(255 255 255 / .07); }
+.inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
+.inbox .t b { font-weight: 500; color: #eceef0; } .inbox .t time { color: #a3a9af; font-size: 13px; }
+.inbox .t span { grid-column: 2 / -1; color: #aab0b6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo { display: grid; min-width: 0; align-content: start; }
+.d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
+.d-msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+.d-msg--me { justify-self: end; background: #f2f2f0; color: #121314; border-bottom-right-radius: 6px; }
+.d-msg--bot { max-width: 86%; background: #22262b; color: #e9ecee; border-bottom-left-radius: 6px; }
+.d-msg small { display: inline; margin: 0 0 0 8px; font-size: 13px; opacity: .6; white-space: nowrap; }
+.d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
+.d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+.acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #dafa9c; color: #0f0f0f; }
+.acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+@media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } .hero__window .d-chat { font-size: 13px; padding: 12px 14px; } .hero__window .d-win__bar .sp ~ span, .hero__window .d-msg--bot small, .hero__window .d-tool { display: none; } }
+/* app-frame (sections-library.md, app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.app .ui-doc { width: 100%; min-height: calc(100% + 48px); padding: 32px 264px 0 40px; }
+.app .ui-doc__note { right: 32px; width: 208px; }
+@media (max-width: 639px) { .app .ui-doc { padding: 24px 24px 0; } .app .ui-doc__note { right: 16px; width: 176px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+/* the install steps: one panel height for the row; the command readable in a card */
+#install .panel { --p-h: 336px; }
+#install .stage > .at-rise { --ax: 32px; --ay: 40px; }
+.cmd { font: 400 14px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+/* the counts: four figures set large at the section's foot */
+#knowledge > .wrap { display: flex; flex-direction: column; height: 100%; }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-9); }
+.figures .t-stat { margin: 0; font: var(--display-weight) clamp(56px, 8vw, 128px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); font-stretch: var(--display-stretch); }
+.figures .t-small { margin-top: var(--s-3); }
+@media (max-width: 1023px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); margin-top: var(--s-8); } }
+@media (max-width: 639px) { .figures { column-gap: var(--s-3); } .figures .t-stat { font-size: 30px; } #install .panel { --p-h: 220px; } }
+.hero.hero--centred .hero__lead { color: var(--ink); }
+.hero__window > button.loop-pause:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.hero__window .convo button.loop-pause:focus-visible { outline: 2px solid #dafa9c; outline-offset: 2px; }
+#learning .panel { background: var(--g-alt); --p-h: 600px; height: var(--p-h); border-radius: var(--p-r); }
+#learning .panel::before { display: none; }
+@media (max-width: 1023px) { #learning .panel { --p-h: 420px; } }
+.needs { display: flex; gap: var(--s-4); margin-top: var(--s-7); }
+@media (max-width: 639px) { footer.closing .footer__col li a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* Hookline's pixel gradient (fx/pixel-gradient.js): a layer under its frame's content */
+.pg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden;
+  background: linear-gradient(160deg, #f7f5f2 0%, #f0502a 32%, #e8459a 52%, #d08be8 72%, #b7d2e5 100%); }
+.pg > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.pg-host { position: relative; isolation: isolate; }
+.close-band { position: relative; }
+.pg-pause { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(15 15 15 / .2); background: rgb(255 255 255 / .7); color: #0f0f0f; cursor: pointer; }
+.pg-pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pg-pause:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 2px; }
+.close-band { height: clamp(160px, 18vw, 260px); margin-top: var(--s-7); border-radius: var(--r-lg); }
+
+/* the footer sky: a live gradient over the footer's lower screen, light bottom left to black top right, the name set huge */
+footer.closing.g2 { isolation: isolate; }
+.sky-ground > canvas { image-rendering: auto; }
+.sky__links ul { display: flex; flex-wrap: wrap; gap: var(--s-2) clamp(32px, 6vw, 96px); margin: 0; padding: 0; list-style: none; }
+.sky__links a { font: 500 clamp(20px, 1vw + 12px, 26px)/1.2 var(--font-display); color: #0f0f0f; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; background: linear-gradient(currentColor 0 0) 0 88% / 0 1.5px no-repeat; transition: background-size .3s var(--ease-out, ease); }
+.sky__links a:hover { background-size: 100% 1.5px; }
+.sky__legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); font-size: 14px; font-weight: 500; }
+.sky__legal a { color: #0f0f0f; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.sky__legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sky__tm { opacity: .7; }
+.sky__word { display: flex; align-items: flex-end; margin-bottom: clamp(24px, 3vw, 48px); gap: clamp(16px, 2.4vw, 40px); color: #0f0f0f; text-decoration: none; margin-top: var(--s-6); }
+.sky__mark {  height: auto; flex: none; fill: #0f0f0f; transition: transform .5s var(--ease-out, ease); }
+.sky__word span {  letter-spacing: -0.055em; }
+.sky__word:hover .sky__mark { transform: translateY(-6px); }
+.sky__links a:focus-visible, .sky__legal a:focus-visible, .sky__word:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 3px; }
+@media (max-width: 639px) { .sky__links ul { flex-direction: column; } .sky__tm { display: none; } }
+.sky__pause { position: absolute; right: 0; bottom: 0; }
+
+
+/* gradient grounds: one palette through the page, a canvas layer per section, faded away from the text */
+.pg-ground { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none;
+  background: radial-gradient(ellipse at 70% 80%, #f0502a, #e8459a 35%, #3a1408 70%, #0f0f0f); }
+.hero > .g-hero { top: 72px; height: calc(100% - 72px); }
+@media (max-width: 1023px) { .hero > .g-hero { top: 56px; height: calc(100% - 56px); } }
+.g-hero { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); background: linear-gradient(#0f0f0f, #6b240d 40%, #f0502a 62%, #f4e6da 85%); }
+.g-hero-pause { position: absolute; right: var(--gutter, 24px); bottom: 24px; z-index: 2; }
+.g-hero-pause > .pg-pause, 
+.g-team { --m: radial-gradient(ellipse 100% 60% at 50% 100%, #000 25%, transparent 75%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.g-install { --m: radial-gradient(ellipse 100% 65% at 50% 100%, #000 25%, transparent 75%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.g-learning { --m: radial-gradient(ellipse 85% 90% at 90% 80%, #000 25%, transparent 78%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.g-knowledge { --m: radial-gradient(ellipse 70% 55% at 75% 70%, #000 10%, transparent 72%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+.g-faq { --m: radial-gradient(ellipse 60% 70% at 5% 100%, #000 15%, transparent 72%); -webkit-mask-image: var(--m); mask-image: var(--m); }
+/* the footer: one screen on its own live gradient, the call centred, the name set huge */
+footer.closing.sky-foot { position: relative; isolation: isolate; color: #0f0f0f; background: #0f0f0f; }
+.g-foot { --m: linear-gradient(to bottom, transparent, #000 22%); -webkit-mask-image: var(--m); mask-image: var(--m); background: linear-gradient(32deg, #f4f1ec 40%, #f7c2a0 55%, #f0502a 70%, #e8459a 82%, #0f0f0f); }
+footer.closing.sky-foot > .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+.sky-foot .closing__cta { display: grid; justify-items: center; text-align: center; gap: var(--s-3); padding-top: clamp(24px, 5vh, 80px); }
+.sky-foot .closing__cta h2 { color: #0f0f0f; font-size: clamp(36px, 3.6vw + 12px, 68px); max-width: 16ch; }
+.sky__note { margin: 0; font-size: 15px; font-weight: 500; color: #0f0f0f; }
+.sky__btn { margin-top: var(--s-3); }
+footer.closing.sky-foot .sky__in { position: relative; display: flex; flex-direction: column; gap: var(--s-4); }
+
+/* no ground touches a section edge: each fades out before the top and bottom, so sections melt into one another */
+:is(.g-team, .g-install, .g-learning, .g-knowledge, .g-faq) {
+  --edge: linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+  -webkit-mask-image: var(--m), var(--edge); mask-image: var(--m), var(--edge);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.g-team { --m: radial-gradient(ellipse 100% 60% at 50% 80%, #000 25%, transparent 75%) !important; }
+.g-install { --m: radial-gradient(ellipse 100% 60% at 50% 75%, #000 25%, transparent 75%) !important; }
+.g-faq { --m: radial-gradient(ellipse 60% 65% at 10% 70%, #000 15%, transparent 72%) !important; }
+.g-foot { --m: linear-gradient(to bottom, transparent, #000 30%) !important; }
+
+/* footer hierarchy: centred call, centred links, the name edge to edge, a quiet legal line */
+footer.closing.sky-foot > .wrap { justify-content: flex-start; gap: clamp(40px, 7vh, 96px); }
+.sky-foot .closing__cta { padding-top: clamp(56px, 10vh, 128px); }
+footer.closing.sky-foot .sky__in { gap: clamp(24px, 4vh, 48px); container-type: inline-size; }
+.sky__links ul { justify-content: center; gap: var(--s-2) clamp(28px, 4vw, 64px); }
+.sky__links a { font: 500 18px/1.2 var(--font-body, inherit); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; background: none; }
+.sky__links a:hover { text-decoration-thickness: 2px; }
+.sky__word { font-size: 22.6cqi; gap: .1em; justify-content: flex-start; align-items: flex-end; margin: 0; }
+.sky__word span { font: 600 1em/.76 var(--font-display); letter-spacing: -0.055em; }
+.sky__mark { width: .8em; }
+.sky__legal { justify-content: space-between; gap: var(--s-2) var(--s-6); font-size: 13px; font-weight: 500; padding-top: var(--s-4); border-top: 1px solid rgb(15 15 15 / .18); margin-bottom: clamp(16px, 3vh, 32px); }
+.sky__legal-r { display: inline-flex; align-items: center; gap: var(--s-5); flex-wrap: nowrap; white-space: nowrap; }
+footer.closing.sky-foot .sky__in { margin-top: auto; }
+.sky__pause { position: static; }
+.sky__pause > .pg-pause { width: 32px; height: 32px; }
+@media (max-width: 639px) { .sky__links ul { flex-direction: row; } .sky__legal { flex-direction: column; align-items: flex-start; } .sky__pause > .pg-pause { width: 44px; height: 44px; } }
+#sky-pause { display: inline-flex; }
+#sky-pause > button.pg-pause, #hero-pause > button.pg-pause { position: static; }
+/* section hierarchy: numbered eyebrow, larger headline, the lead on the headline's baseline */
+.eyebrow { margin: 0 0 var(--s-4); font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: .06em; color: #dafa9c; text-transform: uppercase; }
+.ground-inverse .eyebrow { color: #b8341a; }
+main > section:not(.hero) h2 { font-size: clamp(34px, 2.6vw + 14px, 56px); line-height: 1.04; }
+.grid:has(> .sec-head) { align-items: end; }
+.sec-lead p { font-size: 17px; line-height: 1.55; }
+/* columns that fill their section: copy at the top, the rest pinned to the foot */
+#learning .wrap > .grid, #faq .wrap > .grid { height: 100%; align-items: stretch; }
+.col-fill { display: flex; flex-direction: column; }
+.steps-3 { list-style: none; margin: auto 0 0; padding: 0; display: grid; border-top: 1px solid rgb(15 15 15 / .14); }
+.steps-3 li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid rgb(15 15 15 / .14); }
+.steps-3__n { font: 500 13px/1.6 var(--font-mono, ui-monospace, monospace); color: #b8341a; }
+.steps-3 h3 { margin: 0 0 4px; font-size: 18px; }
+.steps-3 p { margin: 0; font-size: 15px; line-height: 1.5; }
+#learning .panel { --p-h: auto; height: 100%; min-height: 520px; }
+.runs-on { margin-top: auto !important; }
+.needs { margin-top: var(--s-3); }
+/* the names behind the knowledge base */
+.names { list-style: none; margin: clamp(32px, 5vh, 64px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font: 500 clamp(20px, 1vw + 12px, 28px)/1.3 var(--font-display); letter-spacing: -0.01em; color: rgb(255 255 255 / .32); }
+.names li:not(:last-child)::after { content: "/"; margin: 0 .5em; color: rgb(255 255 255 / .18); }
+.names li.on { color: #f4f1ec; }
+.figures { border-top: 1px solid rgb(255 255 255 / .14); padding-top: var(--s-5); margin-top: clamp(32px, 5vh, 64px) !important; }
+@media (max-width: 639px) { .names { font-size: 18px; } }
+
+/* the logo: a hook on a line, its eye at the top; the oo of the wordmark are eyes (fx/eyes.js) */
+.hook { fill: none; stroke: currentColor; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.hook--nav { width: 22px; height: 22px; color: #dafa9c; margin-right: 2px; }
+.nav__logo { display: inline-flex; align-items: center; gap: 6px; }
+.sky__mark.hook { width: auto; height: .745em; stroke-width: 3.5; align-self: flex-end; margin-bottom: -0.012em; fill: none; color: #0f0f0f; stroke: #0f0f0f; }
+.eyes__word { white-space: nowrap; }
+.eyes__word .eye { display: inline-block; width: .597em; height: .53em; vertical-align: -0.01em; overflow: visible; margin-right: -0.055em; }
+.nav__logo .eyes__word .eye { margin-right: 0; }
+.eye__lid { transform-box: view-box; transform-origin: 29.87px 26.5px; transition: transform .07s ease-in; }
+.eyes--blink .eye__lid { transform: scaleY(.12); }
+.eyes--blink .eye ellipse { transform-box: view-box; transform-origin: 29.87px 26.5px; transform: scaleY(.16); transition: transform .07s ease-in; }
+.eye ellipse { transition: transform .1s ease-out; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.sky__word span.visually-hidden { font-size: 1px; }
+/* pause controls stay for keyboard and reduced-motion needs, but out of sight until focused */
+button.pg-pause, button.loop-pause, button.ui-pause { opacity: 0 !important; pointer-events: none; }
+button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:focus-visible { opacity: 1 !important; pointer-events: auto; }
+
+/* the install command, copyable */
+.cmdbox { display: inline-flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; height: 56px; padding: 0 8px 0 20px; border-radius: 10px; background: #1b0f0a; border: 1px solid rgb(255 255 255 / .08); box-shadow: 0 1px 0 rgb(255 255 255 / .04) inset, 0 12px 32px -12px rgb(0 0 0 / .6); color: #f4f1ec; }
+.cmdbox__p { font: 500 15px/1.4 var(--font-mono, ui-monospace, monospace); color: rgb(244 241 236 / .5); }
+.cmdbox__c { font: 500 15px/1.4 var(--font-mono, ui-monospace, monospace); white-space: nowrap; overflow-x: auto; scrollbar-width: none; background: none; padding: 0; color: inherit; min-width: 0; }
+.cmdbox__copy { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 0; background: rgb(255 255 255 / .07); color: #f4f1ec; cursor: pointer; transition: background .2s, transform .12s; }
+.cmdbox__copy:hover { background: rgb(255 255 255 / .14); }
+.cmdbox__copy:active { transform: scale(.94); }
+.cmdbox__copy:focus-visible { outline: 2px solid #dafa9c; outline-offset: 2px; }
+.cmdbox__copy svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cmdbox__copy.is-done { color: #dafa9c; }
+.hero-cmd { align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero-cmd .btn { height: 56px; }
+.cmdbox--sm { height: 48px; margin-top: var(--s-3); width: 100%; }
+.cmdbox--sm .cmdbox__c, .cmdbox--sm .cmdbox__p { font-size: 13px; }
+.cmdbox--sm .cmdbox__copy { width: 36px; height: 36px; }
+@media (max-width: 639px) { .hero-cmd .cmdbox { width: 100%; } .cmdbox__c { font-size: 13px; } }
+#install .card--open { display: flex; flex-direction: column; }
+#install .card--open > .panel { margin-top: auto; }
+#install .card--open > p { margin-bottom: var(--s-4); }
+#install .cmdbox--sm { margin: 8px 0 16px !important; }
+.cmdbox--sm .cmdbox__c { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 16px; }
+
+/* the nav: a floating glass bar, a highlight that slides to the word under the pointer or the section in view */
+.nav { top: 14px; height: var(--nav); background: transparent; border: 0; pointer-events: none; }
+.nav > .nav__bar { pointer-events: auto; position: relative; width: min(1120px, calc(100% - 32px)); max-width: none; margin: 0 auto; height: 60px; padding: 0 8px 0 18px; gap: var(--s-4);
+  border-radius: 16px; background: rgb(22 14 11 / .74); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / .09); box-shadow: 0 1px 0 rgb(255 255 255 / .05) inset, 0 18px 40px -18px rgb(0 0 0 / .7);
+  transition: height .3s var(--ease-out, ease), width .3s var(--ease-out, ease), background-color .3s; }
+.nav.is-scrolled > .nav__bar { height: 54px; width: min(1040px, calc(100% - 32px)); background: rgb(16 12 10 / .86); }
+.nav__logo { font-size: 20px; gap: 8px; color: #f4f1ec; }
+.nav__logo .hook--nav { width: auto; height: 21px; stroke-width: 3.4; margin: 0; }
+.nav__links { position: static; flex: 1; justify-content: center; gap: 2px; height: 100%; align-items: center; }
+.nav__links .nav__item { height: auto; }
+.nav__links .nav__link { position: relative; z-index: 1; height: 36px; padding: 0 14px; border-radius: 10px; color: rgb(244 241 236 / .86); transition: color .2s; }
+.nav__links .nav__link:hover, .nav__links .nav__link:focus-visible, .nav__links .nav__link.is-here { color: #f4f1ec; }
+.nav__links .nav__link::before, .nav__links .nav__link[aria-current]::after { display: none; }
+.nav__glow { position: absolute; top: 50%; left: 0; height: 36px; width: 0; margin-top: -18px; border-radius: 10px; background: rgb(255 255 255 / .09); box-shadow: 0 0 0 1px rgb(255 255 255 / .06) inset;
+  opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s; pointer-events: none; }
+.nav__glow.is-on { opacity: 1; }
+.nav__actions { gap: 6px; }
+.nav__gh { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; color: rgb(244 241 236 / .9); font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s; }
+.nav__gh:hover { background: rgb(255 255 255 / .08); color: #f4f1ec; }
+.nav__gh:focus-visible { outline: 2px solid #dafa9c; outline-offset: 2px; }
+.nav__gh svg { width: 18px; height: 18px; }
+.nav__actions .btn { height: 42px; border-radius: 10px; }
+/* the Team menu: a glass panel hung under the bar */
+@media (min-width: 1024px) {
+  .nav > .nav__bar .nav__menu { left: 0; right: 0; top: calc(100% + 10px); border: 1px solid rgb(255 255 255 / .09); border-radius: 16px; padding: 28px 28px 32px;
+    background: #130e0c; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8); }
+  .nav > .nav__bar .nav__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+  .nav > .nav__bar .nav__menu > .wrap { width: 100%; max-width: none; padding: 0; }
+}
+@media (max-width: 1023px) {
+  .nav { top: 10px; }
+  .nav > .nav__bar { width: calc(100% - 20px); height: 56px; padding: 0 6px 0 14px; }
+  .nav.is-scrolled > .nav__bar { width: calc(100% - 20px); height: 56px; }
+  .nav__gh { display: none !important; }
+  .nav__toggle { border-color: rgb(255 255 255 / .14); border-radius: 10px; }
+  .nav.is-open .nav__links { top: 76px; left: 10px; right: 10px; bottom: 10px; border-radius: 16px; background: #120d0b; border: 1px solid rgb(255 255 255 / .09); justify-content: flex-start; align-items: stretch; }
+  .nav.is-open .nav__links .nav__link { color: #f4f1ec; }
+  .nav__glow { display: none; }
+}
+@media (max-width: 1023px) {
+  .hero--centred .hero__c { min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .hero--centred .hero__c > * { min-width: 0; max-width: 100%; }
+  .hero-cmd { width: 100%; display: grid !important; grid-template-columns: minmax(0, 1fr); }
+  .hero-cmd .btn { width: 100%; }
+  .hero-cmd .cmdbox { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .hero-cmd .cmdbox__c { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 16px; }
+}
+.nav.is-open > .nav__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: #120d0b; }
+@media (max-width: 1023px) { .nav.is-open .nav__actions { left: 10px; right: 10px; bottom: 10px; border-radius: 0 0 16px 16px; background: #120d0b; } .nav.is-open .nav__links { top: 76px; bottom: 90px; height: auto; border-radius: 16px; } }
+/* the learning loop: results in, the engine's medians, the lesson card out, and back into the next brief */
+#learning .panel.learn-panel { background: transparent; box-shadow: none; overflow: visible; }
+.loop { --ink: #171310; --mut: #6d6560; --acc: #c2410c; --cyc: 7s; position: relative; height: 100%; min-height: 560px; display: grid; grid-template-rows: auto 28px auto 28px auto; justify-items: center; align-content: center; padding: 0 0 0 56px; color: var(--ink); font-size: 14px; }
+.loop__card { width: 100%; max-width: 440px; background: #fff; border-radius: 14px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 18px 40px -20px rgb(80 30 10 / .35); border: 1px solid rgb(23 19 16 / .08); padding: 14px 16px 12px; }
+.loop__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.loop__file { font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--mut); }
+.loop__meta { font-size: 12px; color: var(--mut); }
+.loop table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.loop th { text-align: left; font-weight: 500; font-size: 12px; color: var(--mut); padding: 4px 6px; border-bottom: 1px solid rgb(23 19 16 / .08); }
+.loop th:last-child, .loop td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.loop td { padding: 6px 6px; border-bottom: 1px solid rgb(23 19 16 / .05); }
+.loop tr:last-child td { border-bottom: 0; }
+.loop .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: rgb(23 19 16 / .06); font-size: 12px; }
+.loop tr.is-q td { animation: q-row var(--cyc) ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); }
+.loop tr.is-q .tag { animation: q-tag var(--cyc) ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); }
+@keyframes q-row { 0%, 4% { background: transparent; } 10%, 70% { background: #fff1e8; } 80%, 100% { background: transparent; } }
+@keyframes q-tag { 0%, 4% { background: rgb(23 19 16 / .06); color: inherit; } 10%, 70% { background: var(--acc); color: #fff; } 80%, 100% { background: rgb(23 19 16 / .06); color: inherit; } }
+.loop__wire { position: relative; width: 2px; height: 100%; background: rgb(23 19 16 / .14); }
+.loop__wire i { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px rgb(194 65 12 / .18); opacity: 0; animation: wire1 var(--cyc) linear infinite; }
+.loop__wire--2 i { animation-name: wire2; }
+@keyframes wire1 { 0%, 18% { top: 0; opacity: 0; } 20% { opacity: 1; } 30% { top: calc(100% - 8px); opacity: 1; } 32%, 100% { top: calc(100% - 8px); opacity: 0; } }
+@keyframes wire2 { 0%, 40% { top: 0; opacity: 0; } 42% { opacity: 1; } 52% { top: calc(100% - 8px); opacity: 1; } 54%, 100% { top: calc(100% - 8px); opacity: 0; } }
+.loop__engine { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; border-radius: 14px; background: #161210; color: #f4f1ec; box-shadow: 0 14px 30px -14px rgb(0 0 0 / .6); animation: engine var(--cyc) ease-in-out infinite; }
+.loop__engine .ic { width: 26px; height: 26px; }
+.loop__engine b { display: block; font: 500 14px/1.3 var(--font-mono, ui-monospace, monospace); }
+.loop__engine span { display: block; font-size: 12.5px; color: rgb(244 241 236 / .7); }
+.loop__engine em { font-style: normal; font: 600 15px/1 var(--font-display); color: #dafa9c; padding-left: 6px; }
+@keyframes engine { 0%, 28% { box-shadow: 0 14px 30px -14px rgb(0 0 0 / .6); } 34%, 44% { box-shadow: 0 0 0 6px rgb(218 250 156 / .25), 0 14px 30px -14px rgb(0 0 0 / .6); } 50%, 100% { box-shadow: 0 14px 30px -14px rgb(0 0 0 / .6); } }
+.loop__lesson { animation: lesson var(--cyc) cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes lesson { 0%, 50% { opacity: .35; transform: translateY(6px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: .35; transform: translateY(6px); } }
+.loop__title { margin: 0 0 4px; font: 600 15.5px/1.35 var(--font-display); }
+.loop__body { margin: 0 0 12px; color: var(--mut); font-size: 13px; line-height: 1.5; }
+.loop__conf { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--acc); }
+.loop__meter { display: inline-flex; gap: 3px; }
+.loop__meter i { width: 14px; height: 5px; border-radius: 3px; background: rgb(23 19 16 / .12); }
+.loop__meter i:first-child { background: var(--acc); }
+.loop__acts { display: flex; gap: 8px; }
+.loop__btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 500; border: 1px solid rgb(23 19 16 / .14); }
+.loop__btn--on { background: var(--ink); color: #f4f1ec; border-color: var(--ink); animation: approve var(--cyc) ease-in-out infinite; }
+@keyframes approve { 0%, 68% { transform: none; } 72% { transform: scale(.96); } 76%, 100% { transform: none; } }
+.loop__back { position: absolute; left: 0; top: 12%; width: 44px; height: 76%; overflow: visible; fill: none; stroke: var(--acc); stroke-width: 1.6; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; animation: back var(--cyc) linear infinite; opacity: .55; }
+@keyframes back { 0%, 76% { stroke-dashoffset: 0; opacity: .35; } 80%, 96% { opacity: .9; } 100% { stroke-dashoffset: -90; opacity: .35; } }
+.loop__backlabel { position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; white-space: nowrap; font: 500 12px/1 var(--font-mono, ui-monospace, monospace); color: var(--acc); background: #fdf3ec; padding: 4px 8px; border-radius: 6px; translate: -40% 0; }
+@media (max-width: 639px) { .loop { padding-left: 40px; min-height: 0; } .loop__engine span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .loop *, .loop { animation: none !important; } .loop tr.is-q td { background: #fff1e8; } .loop tr.is-q .tag { background: var(--acc); color: #fff; } }
+
+.loop { display: grid; place-items: center; padding: 0; grid-template-rows: none; }
+.loop__stack { position: relative; width: min(100%, 520px); display: grid; grid-template-rows: auto 28px auto 28px auto; justify-items: center; padding-left: 64px; }
+#learning .panel.learn-panel { border: 0; outline: 0; }
+#learning .panel.learn-panel::before, #learning .panel.learn-panel::after { display: none; }
+.loop__back { position: absolute; left: 22px; top: 64px; bottom: 64px; width: 42px; border: 1.6px dashed var(--acc); border-right: 0; border-radius: 16px 0 0 16px; opacity: .7; animation: back var(--cyc) linear infinite; stroke: none; height: auto; }
+.loop__back::after { content: ""; position: absolute; right: -2px; top: -6px; border: 5px solid transparent; border-left: 7px solid var(--acc); }
+@keyframes back { 0%, 74% { opacity: .35; } 80%, 96% { opacity: 1; } 100% { opacity: .35; } }
+.loop__backlabel { left: 0; translate: 0 0; transform: translate(-50%, -50%) rotate(-90deg); margin-left: 22px; }
+@media (max-width: 639px) { .loop__stack { padding-left: 48px; } .loop__back { left: 14px; width: 34px; } .loop__backlabel { margin-left: 14px; } }
+</style>
+</head>
+<body>
+<!-- type: software (a developer tool: a Claude Code plugin)
+     deal: hero centred, nav nav-mega, close close-type, footer footer-dark, rhythm dark-band, buttons solid, mark arc,
+           palette soot-pale-lime (a terminal's near-black with the lime of a passing check), type instrument, radius sharp,
+           ground painting, effect painterly-landscape in the hero frame
+     moments: iris-opens on #learning (the dark band), counter-rolls on #knowledge (the statement) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><svg class="hook hook--nav" viewBox="3.2 0 16.2 21.5" aria-hidden="true"><circle cx="15" cy="4.2" r="2.5"/><path d="M15 6.7v7.8a5 5 0 0 1-10 0v-2.4l2.7 2.7"/></svg><span data-eyes="500">Hookline</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <span class="nav__glow" aria-hidden="true"></span>
+      <div class="nav__item">
+        <a class="nav__link" href="#team">Team <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Plan</p>
+              <a href="#team">Strategist<span>Audience, message and track</span></a>
+              <a href="#team">Researcher<span>A dated source per claim</span></a>
+              <a href="#team">Planner<span>Calendars with built-in tests</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Make</p>
+              <a href="#team">Copywriter<span>Posts, captions and emails</span></a>
+              <a href="#team">Scriptwriter<span>Video scripts and briefs</span></a>
+              <a href="#team">Designer<span>Carousels and covers</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Check</p>
+              <a href="#team">Critic<span>Scores every draft first</span></a>
+              <a href="#learning">Analyst<span>Turns results into lessons</span></a>
+            </div>
+            <a class="menu-card span-3" href="#install">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" aria-hidden="true">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">Setup</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 3</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Plugin installed</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Workspace made</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Checks passed</span></li>
+                  </ul>
+                </div>
+              </div></div></div>
+              <span class="t-label">New in 0.2.0</span>
+              <strong>Plugin edition</strong>
+              <span>Your data stays in your project</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
+      <div class="nav__item"><a class="nav__link" href="#learning">Learning</a></div>
+      <div class="nav__item"><a class="nav__link" href="#knowledge">Knowledge</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__gh" href="https://github.com/Seifudinsec/hookline" aria-label="Hookline on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"/></svg><span>GitHub</span></a>
+      <a class="btn btn--primary" href="#install">Install the plugin</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <canvas class="pg-ground g-hero" aria-hidden="true" data-pg='{"colors":["#0f0f0f","#1c0a05","#6b240d","#f0502a","#f7b48a","#f4e6da"],"cells":0,"angle":270,"warp":0.22,"grain":0.05,"speed":0.5,"res":0.5,"scroll":0.4,"pause":"#hero-pause"}'></canvas>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="https://github.com/Seifudinsec/hookline/blob/main/CHANGELOG.md"><span>Version 0.2.0</span><span class="muted">Read the changelog</span></a>
+        <h1 id="hero-h" aria-label="A marketing team plugin for Claude Code"><span class="ly-mark" aria-hidden="true"></span> A marketing team plugin for Claude Code</h1>
+        <p class="hero__lead">Nine roles take a post, carousel, video script or campaign from brief to checked draft. Your post results then teach the team what works for your audience.</p>
+        <div class="btn-row hero-cmd"><div class="cmdbox"><span class="cmdbox__p" aria-hidden="true">&gt;</span><code class="cmdbox__c">/plugin install hookline --marketplace Seifudinsec/hookline</code><button type="button" class="cmdbox__copy" data-copy="/plugin install hookline --marketplace Seifudinsec/hookline" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H4A2.5 2.5 0 0 0 1.5 4v5A1.5 1.5 0 0 0 3 10.5h.2"/></svg></button></div><a class="btn btn--secondary" href="https://github.com/Seifudinsec/hookline">See the code on GitHub</a></div>
+      </div>
+      <span id="hero-pause" class="g-hero-pause"></span>
+      <div class="hero__window pg-host" role="img" aria-label="Hookline in Claude Code, reporting a LinkedIn post that passed the critic with four sources">
+        <div class="pg" data-pg='{"colors":["#f7f5f2","#f0502a","#e8459a","#d08be8","#b7d2e5"],"cells":28,"angle":160}'></div>
+        <div class="ly-piece d-win d-win--dark" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Claude Code</b> · acme-marketing</span><span class="sp"></span><span>Hookline 0.2.0</span></div>
+          <div class="d-win__body">
+            <div class="inbox">
+              <div class="q">Jobs</div>
+              <div class="t is-on"><i style="background:#dafa9c">LI</i><b>LinkedIn post</b><time>today</time><span>Invoicing launch for finance leads</span></div>
+              <div class="t"><i style="background:#9fd3b5">VS</i><b>Video script</b><time>Mon</time><span>Brief checked, ready to record</span></div>
+              <div class="t"><i style="background:#a9c4f0">PL</i><b>January plan</b><time>Fri</time><span>12 posts, 2 planned tests</span></div>
+            </div>
+            <div class="convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me">A LinkedIn post for finance leads about our new invoicing feature</div>
+                <div class="d-tool" data-step>Strategist, researcher, copywriter and critic at work</div>
+                <div class="d-msg d-msg--bot" data-step>The draft passed the critic on the second round. Three other hooks and four dated sources are in the job folder.<small>Critic: pass</small></div>
+                <div class="acts" data-step><span>Approve</span><span>Edit</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <canvas class="pg-ground g-team" aria-hidden="true" data-pg='{"colors":["#4a1a0a","#f0502a","#e8459a","#f7a27a","#f0502a"],"cells":0,"angle":20,"warp":0.5,"grain":0.05,"res":0.4,"bake":true}'></canvas>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 sec-head"><p class="eyebrow">01 &nbsp;The team</p><h2 id="team-h">Every marketing job in one folder</h2></div>
+        <div class="span-5 start-8 stack-4 sec-lead">
+          <p>The strategist sets the angle, the researcher finds sources, a writer drafts and the critic marks what fails before you read a word.</p>
+          <a class="link" href="https://github.com/Seifudinsec/hookline/blob/main/docs/USER-GUIDE.md">Read the user guide</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Hookline's job list beside a draft LinkedIn post with the critic's notes on a missing source and a vague claim" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Drafting" data-work="With critic" data-done="Approved">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Hookline <i>/</i> <b>Jobs</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Jobs<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Waiting<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Approved</span>
+                <span class="ui-win__label">Playbooks</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Posts</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Video</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Job</span><span>Subject</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LI</span><span class="ui-win__who">LinkedIn post</span><span class="ui-win__sub">Invoicing launch · 3 hooks</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CA</span><span class="ui-win__who">Carousel</span><span class="ui-win__sub">Five signs month-end is late</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VS</span><span class="ui-win__who">Video script</span><span class="ui-win__sub">45-second explainer · brief</span><span class="ui-win__st" data-st>Drafting</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CP</span><span class="ui-win__who">Campaign</span><span class="ui-win__sub">Q1 pricing launch</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">5h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">EM</span><span class="ui-win__who">Email</span><span class="ui-win__sub">Webinar invitation</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LI</span><span class="ui-win__who">LinkedIn post</span><span class="ui-win__sub">Customer story, with consent</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">2d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LM</span><span class="ui-win__who">Lead magnet</span><span class="ui-win__sub">Month-end checklist</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">3d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CA</span><span class="ui-win__who">Carousel</span><span class="ui-win__sub">Payment terms explained</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">4d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">VS</span><span class="ui-win__who">Video script</span><span class="ui-win__sub">Founder intro, 60 seconds</span><span class="ui-win__st is-done" data-st>Approved</span><span class="ui-win__age">6d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">LinkedIn post, draft 2</div>
+              <div class="ui-doc__title">Invoicing launch for finance leads</div>
+              <div class="ui-doc__text">Month-end shouldn't depend on chasing 40 unpaid invoices by email.</div>
+              <div class="ui-doc__text">Finance teams lose <mark class="ui-doc__mark is-on">two days a month</mark> to payment follow-ups. Our new invoicing sends the reminders for you and marks each one paid when the money lands.</div>
+              <div class="ui-doc__text">Set your terms once. <mark class="ui-doc__mark" data-kind="Swap test" data-msg="Any rival could say this. Name what only we do." data-where="Critic scorecard, check 3">The best tool for modern teams</mark> now does the chasing too.</div>
+              <div class="ui-doc__text">Try it on your next billing run and see what you get back by the 5th.</div>
+              <div class="ui-doc__text">Which part of month-end costs your team the most time?</div>
+              <div class="ui-doc__text">Three other hooks are in the job folder: a question, a number and a customer's words.</div>
+              <div class="ui-doc__text">Sources: four, each with its link and year, in sources.md.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Source</span></div>
+              <div class="ui-doc__msg" data-doc-msg>This figure needs a dated source, or it comes out.</div>
+              <div class="ui-doc__where" data-doc-where>Critic scorecard, check 4</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" style="--h: 1" aria-labelledby="install-h">
+    <canvas class="pg-ground g-install" aria-hidden="true" data-pg='{"colors":["#f7a27a","#e8459a","#f0502a","#4a1a0a"],"cells":0,"angle":160,"warp":0.5,"grain":0.05,"res":0.4,"bake":true}'></canvas>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 &nbsp;Install</p>
+        <h2 id="install-h">Install Hookline in 3 steps</h2>
+        <p>You need Claude Code and Python 3.10 or newer. Setup takes about two minutes.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--open span-4">
+          <span class="step-num">1</span>
+          <h3 class="t-card">Add the plugin in Claude Code</h3>
+          <div class="cmdbox cmdbox--sm"><span class="cmdbox__p" aria-hidden="true">&gt;</span><code class="cmdbox__c">/plugin install hookline --marketplace Seifudinsec/hookline</code><button type="button" class="cmdbox__copy" data-copy="/plugin install hookline --marketplace Seifudinsec/hookline" aria-label="Copy the install command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2V3A1.5 1.5 0 0 0 9 1.5H4A2.5 2.5 0 0 0 1.5 4v5A1.5 1.5 0 0 0 3 10.5h.2"/></svg></button></div>
+          <div class="panel pg-host" data-ui-pause-host><div class="pg" data-pg='{"colors":["#f7f5f2","#f0502a","#e8459a","#d08be8","#b7d2e5"],"cells":16,"angle":120,"bake":true}'></div><div class="stage"><div class="at-rise fit" style="--fit-max: 440px" aria-hidden="true">
+            <div class="ui ui-panel ui-term" data-ui="terminal-run" data-ui-loop>
+              <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">acme/marketing</span><span class="ui-meta">zsh</span><span class="ui-spacer"></span></div>
+              <div class="ui-term__screen" data-term-screen>
+                <div class="ui-term__track" data-term-track>
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">acme/</span>marketing</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>bash setup.sh</span></div>
+                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5 of 5 steps</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">Python 3.12</span><span class="ui-term__n">found</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">private environment</span><span class="ui-term__n">ready</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">speech tools</span><span class="ui-term__n">ready</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">hookline/brand</span><span class="ui-term__n">created</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">self-test</span><span class="ui-term__n">184 checks</span></div>
+                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>SETUP: READY</b></div>
+                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">acme/</span>marketing</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                </div>
+              </div>
+            </div>
+          </div></div></div>
+        </article>
+        <article class="card card--open span-4">
+          <span class="step-num">2</span>
+          <h3 class="t-card">Run setup in Claude Code</h3>
+          <p>Claude offers setup and makes a hookline folder in your project for your brand, jobs and lessons.</p>
+          <div class="panel pg-host"><div class="pg" data-pg='{"colors":["#f7f5f2","#f0502a","#e8459a","#d08be8","#b7d2e5"],"cells":16,"angle":210,"bake":true}'></div><div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max: 400px" aria-hidden="true">
+            <div class="ui ui-panel ui-chat" data-ui="chat">
+              <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Claude Code</div><span class="ui-spacer"></span></div>
+              <div class="ui-chat__body">
+                <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">hi</span></div>
+                <div class="ui-msg ui-msg--bot" data-chat-a>
+                  <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                  <span class="ui-msg__col">
+                    <span class="ui-chat__answer">Setup is ready. Fill in <b>brand.md</b> with your voice, then ask for your first job.</span>
+                    <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>hookline/brand/brand.md</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="ui-chat__input"><span class="ui-chat__ph">Ask the team</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+          </div></div></div>
+        </article>
+        <article class="card card--open span-4">
+          <span class="step-num">3</span>
+          <h3 class="t-card">Ask the marketing team for a post</h3>
+          <p>Name the job, the audience and the deadline. The critic checks the draft before it reaches you.</p>
+          <div class="panel pg-host"><div class="pg" data-pg='{"colors":["#f7f5f2","#f0502a","#e8459a","#d08be8","#b7d2e5"],"cells":16,"angle":300,"bake":true}'></div><div class="stage"><div class="at-rise fit" style="--fit-max: 340px" aria-hidden="true">
+            <div class="ui ui-panel ui-checks" data-ui="checklist">
+              <div class="ui-checks__head"><div class="ui-title">Critic scorecard</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 5 checks</div></div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+              <ul class="ui-checks__list">
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Hook earns the first line</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">One message only</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Written for the buyer</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No rival could say it</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Every claim sourced</span></li>
+              </ul>
+            </div>
+          </div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="learning" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="learning-h">
+    <canvas class="pg-ground g-learning" aria-hidden="true" data-pg='{"colors":["#fbe6d8","#f9b48c","#f07a5a","#f29ac4","#fbe6d8"],"cells":0,"angle":200,"warp":0.6,"grain":0.04,"res":0.4,"bake":true}'></canvas>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4 col-fill">
+          <p class="eyebrow">03 &nbsp;Learning</p>
+          <h2 id="learning-h">The plugin learns from your post results. <span class="muted">Lessons need evidence first.</span></h2>
+          <p>Paste a week's numbers and the analyst logs them. When one approach beats the rest by 20% across three posts or more, it becomes a lesson card with its confidence.</p>
+          <a class="link" href="https://github.com/Seifudinsec/hookline/blob/main/docs/ARCHITECTURE.md">Read how the engine works</a>
+          <ol class="steps-3">
+            <li><span class="steps-3__n">1</span><div><h3>Log</h3><p>Every draft, critique and verdict goes in the log with the cards it used.</p></div></li>
+            <li><span class="steps-3__n">2</span><div><h3>Evaluate</h3><p>Paste a week's post results and the engine compares the approaches.</p></div></li>
+            <li><span class="steps-3__n">3</span><div><h3>Learn</h3><p>A winning pattern becomes a lesson card. House rules wait for your yes.</p></div></li>
+          </ol>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel learn-panel"><div class="loop" role="img" aria-label="The learning loop: this week's post results go into learn.py evaluate, which finds that question hooks scored a median of 41 against 30 and writes a low-confidence lesson card; you choose to make it a house rule, and the next brief loads the card.">
+            <div class="loop__stack">
+            <div class="loop__card loop__results">
+              <div class="loop__head"><span class="loop__file">results · week 50</span><span class="loop__meta">6 posts</span></div>
+              <table><thead><tr><th>Post</th><th>Hook</th><th>Score</th></tr></thead><tbody><tr class="is-q" style="--i:0"><td>Invoicing launch</td><td><span class="tag">question</span></td><td>41</td></tr><tr class="" style="--i:1"><td>Month-end checklist</td><td><span class="tag">number</span></td><td>30</td></tr><tr class="is-q" style="--i:2"><td>Founder intro</td><td><span class="tag">question</span></td><td>37</td></tr><tr class="" style="--i:3"><td>Payment terms</td><td><span class="tag">story</span></td><td>33</td></tr><tr class="is-q" style="--i:4"><td>Late fees myth</td><td><span class="tag">question</span></td><td>44</td></tr><tr class="" style="--i:5"><td>Webinar invite</td><td><span class="tag">number</span></td><td>28</td></tr></tbody></table>
+            </div>
+            <div class="loop__wire"><i></i></div>
+            <div class="loop__engine"><img class="ic" src="assets/icons/python.svg" alt=""><div><b>learn.py evaluate</b><span>question: median 41 against 30</span></div><em>+37%</em></div>
+            <div class="loop__wire loop__wire--2"><i></i></div>
+            <div class="loop__card loop__lesson">
+              <div class="loop__head"><span class="loop__file">knowledge/learnings</span><span class="loop__conf">low confidence<span class="loop__meter"><i></i><i></i><i></i></span></span></div>
+              <p class="loop__title">linkedin-post: hook = question does 37% better</p>
+              <p class="loop__body">Median 41 against 30 (n=3 against n=3). Medium at 6 results, high at 12.</p>
+              <div class="loop__acts"><span class="loop__btn loop__btn--on">Make it a house rule</span><span class="loop__btn">Keep testing</span></div>
+            </div>
+            <span class="loop__back" aria-hidden="true"></span>
+            <span class="loop__backlabel">The next brief loads it</span>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="knowledge" aria-labelledby="knowledge-h">
+    <canvas class="pg-ground g-knowledge" aria-hidden="true" data-pg='{"colors":["#0f0f0f","#3a1408","#f0502a","#e8459a","#f7c2a0","#f4f1ec"],"cells":0,"angle":120,"warp":0.6,"grain":0.05,"res":0.4,"bake":true}'></canvas>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 sec-head"><p class="eyebrow">04 &nbsp;Knowledge</p><h2 id="knowledge-h">A marketing knowledge base with sources. <span class="muted">Our own words, credited.</span></h2></div>
+        <div class="span-5 start-8 stack-4 sec-lead">
+          <p>One card per idea, in our own words, each with its source and date. A job loads only the cards its playbook names.</p>
+          <a class="link" href="https://github.com/Seifudinsec/hookline/tree/main/knowledge">Browse the knowledge base</a>
+        </div>
+      </div>
+      <ul class="names" aria-label="Marketers credited in the knowledge base"><li>Alex Hormozi</li><li>Amanda Natividad</li><li class="on">Ann Handley</li><li class="on">April Dunford</li><li>LinkedIn B2B Institute</li><li class="on">Les Binet and Peter Field</li><li class="on">Byron Sharp</li><li>Chris Walker</li><li>Colin and Samir</li><li>Dave Gerhardt</li><li class="on">David Ogilvy</li><li class="on">Eugene Schwartz</li><li>Gary Vaynerchuk</li><li>Harry Dry</li><li>Jasmin Alić</li><li>Joanna Wiebe</li><li>Justin Welsh</li><li>Kallaway</li><li>Lara Acosta</li><li>Mark Ritson</li><li>Matt Gray</li><li>Paddy Galloway</li><li>Peep Laja</li><li>Rand Fishkin</li><li class="on">Rory Sutherland</li><li>Seth Godin</li><li>Tyrona Heath</li></ul>
+      <div class="figures" data-moment="counter-rolls">
+        <div><p class="t-stat">141</p><p class="t-small muted">knowledge cards, one idea each</p></div>
+        <div><p class="t-stat">36</p><p class="t-small muted">marketers and brands credited</p></div>
+        <div><p class="t-stat">9</p><p class="t-small muted">skills, one for each role</p></div>
+        <div><p class="t-stat">184</p><p class="t-small muted">automated checks in the repository</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <canvas class="pg-ground g-faq" aria-hidden="true" data-pg='{"colors":["#4a1a0a","#f0502a","#e8459a","#f7a27a","#f0502a"],"cells":0,"angle":60,"warp":0.5,"grain":0.05,"res":0.4,"bake":true}'></canvas>
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4 col-fill">
+          <p class="eyebrow">05 &nbsp;Questions</p>
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">Something missing here? Ask on GitHub.</p>
+          <a class="link" href="https://github.com/Seifudinsec/hookline/issues">Open an issue</a>
+          <p class="t-small muted runs-on">Runs on</p>
+          <div class="needs" aria-label="Hookline runs on Claude Code and Python, uses ffmpeg for video files and lives on GitHub">
+            <span class="ic-tile ic-tile--56"><img class="ic" data-icon="logos:claude-icon" src="assets/icons/claude-icon.svg" alt=""></span>
+            <span class="ic-tile ic-tile--56"><img class="ic" data-icon="logos:python" src="assets/icons/python.svg" alt=""></span>
+            <span class="ic-tile ic-tile--56"><img class="ic" data-icon="si:ffmpeg" src="assets/icons/ffmpeg.svg" alt=""></span>
+            <span class="ic-tile ic-tile--56"><img class="ic ic-ink" data-icon="logos:github-icon" src="assets/icons/github-icon.svg" alt=""></span>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Does the plugin post for me?</h3><p>No. It writes the files and a person posts them. It never sends, schedules or uploads anything.</p></div>
+          <div class="faq__item"><h3>Can the plugin record a voice-over?</h3><p>No. A person records every voice-over; Hookline never uses an AI voice.</p></div>
+          <div class="faq__item"><h3>What does the plugin cost?</h3><p>Nothing. Hookline is open source under the MIT licence. Claude Code has its own plans.</p></div>
+          <div class="faq__item"><h3>What do I need besides Claude Code?</h3><p>Python 3.10 or newer. Video files also need ffmpeg and a 500 MB speech model.</p></div>
+          <div class="faq__item"><h3>Where does the plugin keep my data?</h3><p>In a hookline folder inside your project: your brand, jobs, results and lessons. Plugin updates leave it alone.</p></div>
+          <div class="faq__item"><h3>How does the marketing team learn my brand?</h3><p>Fill in brand.md with your voice rules, offers and proof. Brand rules win over every framework.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="closing sky-foot" id="contact" aria-labelledby="close-h">
+  <canvas class="pg-ground g-foot sky-ground" aria-hidden="true" data-pg='{"colors":["#f4f1ec","#f4f1ec","#f7c2a0","#f0502a","#e8459a","#0f0f0f"],"cells":0,"angle":32,"warp":0.42,"grain":0.05,"speed":1.4,"res":0.5,"pause":"#sky-pause"}'></canvas>
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <h2 id="close-h">Give Claude Code a marketing team</h2>
+      <p class="sky__note">Free under the MIT licence. Python 3.10 or newer.</p>
+      <a class="btn btn--primary sky__btn" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="sky__in">
+      <nav class="sky__links" aria-label="Footer">
+        <ul><li><a href="#team">Team</a></li><li><a href="#install">Install</a></li><li><a href="#learning">Learning</a></li><li><a href="#faq">Questions</a></li><li><a href="https://github.com/Seifudinsec/hookline">GitHub</a></li></ul>
+      </nav>
+      <a class="sky__word" href="#top" aria-label="Hookline, back to top"><svg class="hook sky__mark" viewBox="3.2 0 16.2 21.5" aria-hidden="true"><circle cx="15" cy="4.2" r="2.5"/><path d="M15 6.7v7.8a5 5 0 0 1-10 0v-2.4l2.7 2.7"/></svg><span data-eyes="600">Hookline</span></a>
+      <div class="sky__legal">
+        <span>&copy; 2026 Hookline contributors. MIT licence. Claude, LinkedIn and Python are trademarks of their owners.</span>
+        <span class="sky__legal-r"><a href="https://github.com/Seifudinsec/hookline/blob/main/docs/USER-GUIDE.md">User guide</a><a href="https://github.com/Seifudinsec/hookline/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/Seifudinsec/hookline/blob/main/CONTRIBUTING.md">Contributing</a><span id="sky-pause" class="sky__pause"></span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="fx/pixel-gradient.js"></script>
+<script type="module" src="fx/eyes.js"></script>
+<script type="module">
+// copy the install command; the button says so, and screen readers hear it
+const said = Object.assign(document.createElement('span'), { className: 'visually-hidden' });
+said.setAttribute('aria-live', 'polite'); document.body.append(said);
+const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+document.querySelectorAll('.cmdbox__copy').forEach(b => {
+  const icon = b.innerHTML;
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+    b.innerHTML = tick; b.classList.add('is-done'); said.textContent = 'Install command copied';
+    setTimeout(() => { b.innerHTML = icon; b.classList.remove('is-done'); said.textContent = ''; }, 1800);
+  });
+});
+</script>
+<script type="module">
+// nav: the highlight slides to the word under the pointer, else to the section in view; the bar tightens once you scroll
+const nav = document.querySelector('.nav'), bar = nav.querySelector('.nav__bar'), links = nav.querySelector('.nav__links'), glow = links.querySelector('.nav__glow');
+const words = [...links.querySelectorAll(':scope > .nav__item > .nav__link')];
+let here = null, hover = null;
+const place = a => {
+  if (!a) { glow.classList.remove('is-on'); return; }
+  const r = a.getBoundingClientRect(), b = bar.getBoundingClientRect();
+  glow.style.width = r.width + 'px'; glow.style.transform = `translateX(${r.left - b.left}px)`; glow.classList.add('is-on');
+};
+words.forEach(a => { a.addEventListener('pointerenter', () => { hover = a; place(a); }); a.addEventListener('focus', () => place(a)); });
+links.addEventListener('pointerleave', () => { hover = null; place(here); });
+const byId = Object.fromEntries(words.map(a => [a.getAttribute('href').slice(1), a]));
+const spy = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+    here = byId[e.target.id] || null;
+    words.forEach(a => a.classList.toggle('is-here', a === here));
+    if (!hover) place(here);
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section[id], footer[id]').forEach(s => spy.observe(s));
+const top = document.querySelector('.hero');
+if (top) new IntersectionObserver(([e]) => { if (e.isIntersecting && e.intersectionRatio > .5) { here = null; words.forEach(a => a.classList.remove('is-here')); if (!hover) place(null); } }, { threshold: .5 }).observe(top);
+const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('resize', () => place(hover || here));
+bar.addEventListener('transitionend', e => { if (e.target === bar) place(hover || here); });
+</script>
+</body>
+</html>
