@@ -1,6 +1,7 @@
-"""Rebuild knowledge/INDEX.md from the cards. Run after adding cards: python3 tools/index.py"""
-import glob, os, re
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+"""Rebuild knowledge/INDEX.md from the cards. Run after adding cards: python3 tools/index.py [folder]
+With a folder (your data folder in the plugin edition), it indexes that folder's knowledge/ instead."""
+import glob, os, re, sys
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 JOBS = """## By job (start here)
 
 | I need to... | Load this playbook | Then |
@@ -20,8 +21,9 @@ for p in sorted(glob.glob("knowledge/**/*.md", recursive=True)):
     t = re.search(r"^title: (.*)$", open(p).read(), re.M).group(1)
     cards.setdefault(os.path.dirname(p).replace("knowledge/", ""), []).append((os.path.basename(p)[:-3], t))
 out = ["# Index: find the right cards fast\n", JOBS]
-for folder in ["principles", "frameworks", "playbooks", "formats", "checklists", "market", "learnings", "swipe", "sources/people", "sources/brands", "glossary"]:
+for folder in ["company", "added", "principles", "frameworks", "playbooks", "formats", "checklists", "market", "learnings", "swipe", "sources/people", "sources/brands", "glossary"]:
     items = cards.get(folder, [])
+    if not items and folder in ("company", "added"): continue
     if not items: out.append(f"## {folder} (0)\nEmpty so far.\n"); continue
     sep = ", " if folder == "glossary" else "\n"
     out.append(f"## {folder} ({len(items)})\n" + sep.join(("" if folder == "glossary" else "- ") + f"[{t}]({folder}/{i}.md)" for i, t in items) + "\n")

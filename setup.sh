@@ -23,7 +23,7 @@ echo "[4/5] Your workspace: $WS"
 mkdir -p "$WS/work" "$WS/learnings" "$WS/knowledge/inbox" "$WS/knowledge/learnings"
 if [ ! -e "$WS/brand" ]; then
   if [ -d "$HERE/examples/brand" ]; then cp -R "$HERE/examples/brand" "$WS/brand"; else mkdir -p "$WS/brand"; fi
-  echo "  brand/ created from the example: fill it in with your brand"
+  echo "  brand/ created from the example: the first job runs onboarding (/hookline:onboard) to fill it in with your company"
 fi
 echo "[5/5] Self-test"
 (cd "$HERE" && HL_IN_SETUP=1 "$VPY" -m pytest -q -p no:cacheprovider tests >/dev/null) && echo "  all checks pass" || echo "  WARNING: some checks failed; run: $VPY -m pytest -q in $HERE"
