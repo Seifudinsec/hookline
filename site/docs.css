@@ -29,7 +29,7 @@ body.docs-page { background: #0f0f0f; color: #f4f1ec; }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; }
 .prose li { margin-bottom: 6px; }
 .prose li::marker { color: #dafa9c; }
-.prose code { font: 500 .88em/1 var(--font-mono); background: #202020; border: 1px solid rgb(255 255 255 / .08); padding: 2px 6px; border-radius: 6px; color: #fff; }
+.prose code { font: 500 .88em/1.4 var(--font-mono); background: #202020; border: 1px solid rgb(255 255 255 / .08); padding: 2px 6px; border-radius: 6px; color: #fff; }
 .prose pre { margin: 0 0 20px; padding: 18px 20px; border-radius: 12px; background: #1b0f0a; border: 1px solid rgb(255 255 255 / .08); overflow-x: auto; }
 .prose pre code { background: none; border: 0; padding: 0; font-size: 14px; line-height: 1.7; color: #f4e6da; }
 .prose blockquote { margin: 0 0 24px; padding: 18px 22px; border: 1px solid rgb(240 80 42 / .35); background: rgb(240 80 42 / .08); border-radius: 12px; color: #fff; font-size: 18px; }
@@ -71,3 +71,6 @@ body.docs-page { background: #0f0f0f; color: #f4f1ec; }
 .docs-hero, .docs-hero > .wrap { min-height: 0 !important; height: auto !important; }
 .prose ul:not([class]) { list-style: disc; } .prose ol:not([class]) { list-style: decimal; }
 @media (max-width: 1023px) { .toc { top: 0; padding-top: 76px; } }
+
+/* Comfortable reading length for running text */
+.prose p, .prose li, .prose blockquote, .docs-lead, .prose td { max-width: 52ch; }

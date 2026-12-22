@@ -72,7 +72,7 @@ html { background-color: var(--bg); }
 
 /* Hookline's pixel gradient (fx/pixel-gradient.js): a layer under its frame's content */
 .pg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden;
-  background: linear-gradient(160deg, #f7f5f2 0%, #f0502a 32%, #e8459a 52%, #d08be8 72%, #b7d2e5 100%); }
+  background: linear-gradient(160deg, #f7f5f2 0%, #f0502a 32%, #e8459a 52%, #f7b48a 72%, #b7d2e5 100%); }
 .pg > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .pg-host { position: relative; isolation: isolate; }
 .close-band { position: relative; }
@@ -231,7 +231,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .nav__links .nav__link:hover, .nav__links .nav__link:focus-visible, .nav__links .nav__link.is-here { color: #f4f1ec; }
 .nav__links .nav__link::before, .nav__links .nav__link[aria-current]::after { display: none; }
 .nav__glow { position: absolute; top: 50%; left: 0; height: 36px; width: 0; margin-top: -18px; border-radius: 10px; background: rgb(255 255 255 / .09); box-shadow: 0 0 0 1px rgb(255 255 255 / .06) inset;
-  opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s; pointer-events: none; }
+  opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s; pointer-events: none; }
 .nav__glow.is-on { opacity: 1; }
 .nav__actions { gap: 6px; }
 .nav__gh { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; color: rgb(244 241 236 / .9); font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s; }
