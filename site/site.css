@@ -431,6 +431,7 @@ main > #install { padding-top: clamp(96px, 9vw, 140px); }
 .iw-frame .iw { margin-top: 0; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 24px 50px -20px rgb(0 0 0 / .5); }
 .iw-frame .iw__body { height: 272px; }
 @media (max-width: 1023px) { .iw-frame .iw__body { height: 260px; } }
+@media (max-width: 639px) { .iw-frame .iw__body { height: auto; min-height: 260px; } }
 
 /* the hero window shows whole on every screen: the hero grows to fit it rather than cutting it off */
 main > .hero.hero--centred { height: auto; min-height: 100svh; }
