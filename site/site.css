@@ -1,3 +1,5 @@
+/* The root carries the page's own ground, so nothing is ever composited over a default white. */
+html { background-color: var(--bg); }
 /* Hookline: styles shared by every page */
 /* the hero window: a Claude Code session, its job list beside the exchange */
 .hero__window { background: #0f0f0f; }
@@ -8,9 +10,9 @@
 .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
 .d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
 .inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
-.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #a3a9af; font-size: 13px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: #25272a; display: flex; align-items: center; padding: 0 10px; color: #a3a9af; font-size: 13px; }
 .inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
-.inbox .t.is-on { background: rgb(255 255 255 / .07); }
+.inbox .t.is-on { background: #27292c; }
 .inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
 .inbox .t b { font-weight: 500; color: #eceef0; } .inbox .t time { color: #a3a9af; font-size: 13px; }
 .inbox .t span { grid-column: 2 / -1; color: #aab0b6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -23,7 +25,7 @@
 .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
 .d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
 .acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #dafa9c; color: #0f0f0f; }
-.acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+.acts span + span { background: #2a2b2e; color: #e9ecee; }
 @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } .hero__window .d-chat { font-size: 13px; padding: 12px 14px; } .hero__window .d-win__bar .sp ~ span, .hero__window .d-msg--bot small, .hero__window .d-tool { display: none; } }
 /* app-frame (sections-library.md, app-frame) */
 .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -111,7 +113,9 @@ footer.closing.g2 { isolation: isolate; }
 .g-knowledge { --m: radial-gradient(ellipse 70% 55% at 75% 70%, #000 10%, transparent 72%); -webkit-mask-image: var(--m); mask-image: var(--m); }
 .g-faq { --m: radial-gradient(ellipse 60% 70% at 5% 100%, #000 15%, transparent 72%); -webkit-mask-image: var(--m); mask-image: var(--m); }
 /* the footer: one screen on its own live gradient, the call centred, the name set huge */
-footer.closing.sky-foot { position: relative; isolation: isolate; color: #0f0f0f; background: #0f0f0f; }
+/* Fallback under the animated ground: the dark band the fade starts from, then cream, so the dark text stays readable without WebGL. */
+footer.closing.sky-foot { position: relative; isolation: isolate; color: #0f0f0f; background-color: #f4f1ec; }
+footer.closing.sky-foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 16%; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, #0f0f0f 50%, #f4f1ec); }
 .g-foot { --m: linear-gradient(to bottom, transparent, #000 22%); -webkit-mask-image: var(--m); mask-image: var(--m); background: linear-gradient(32deg, #f4f1ec 40%, #f7c2a0 55%, #f0502a 70%, #e8459a 82%, #0f0f0f); }
 footer.closing.sky-foot > .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
 .sky-foot .closing__cta { display: grid; justify-items: center; text-align: center; gap: var(--s-3); padding-top: clamp(24px, 5vh, 80px); }
@@ -274,7 +278,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .loop th:last-child, .loop td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .loop td { padding: 6px 6px; border-bottom: 1px solid rgb(23 19 16 / .05); }
 .loop tr:last-child td { border-bottom: 0; }
-.loop .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: rgb(23 19 16 / .06); font-size: 12px; }
+.loop .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #f1f1f1; font-size: 12px; }
 .loop tr.is-q td { animation: q-row var(--cyc) ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); }
 .loop tr.is-q .tag { animation: q-tag var(--cyc) ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); }
 @keyframes q-row { 0%, 4% { background: transparent; } 10%, 70% { background: #fff1e8; } 80%, 100% { background: transparent; } }
@@ -329,7 +333,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .jobline span { grid-column: 2; color: #aab0b6; font-size: 12.5px; line-height: 1.3; }
 .jobline em { grid-row: 1 / span 2; grid-column: 3; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / .2); }
 .jobline li:not(.jobline__h) { transition: background-color .3s; }
-.jobline li.is-now { background: rgb(255 255 255 / .08); }
+.jobline li.is-now { background: #2a2b2e; }
 .jobline em { transition: background-color .3s, border-color .3s, box-shadow .3s; }
 .jobline li.is-on em { background: #dafa9c; border-color: #dafa9c; box-shadow: inset 0 0 0 3.5px #17191c; }
 .jobline li.is-now em { border-color: #dafa9c; border-right-color: transparent; animation: jl-spin .8s linear infinite; background: transparent; box-shadow: none; }
@@ -358,12 +362,12 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .roles__g { display: flex; align-items: baseline; gap: 10px; margin: 0 0 2px; font: 600 18px/1.3 var(--font-display); color: #fff; }
 .roles__g span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .4); font: 500 12px/1 var(--font-mono); transform: translateY(-2px); }
 .roles__g em { font: 400 14px/1.3 var(--font-text); font-style: normal; color: rgb(255 255 255 / .75); }
-.role { padding: 18px 20px; border-radius: 14px; background: rgb(16 10 8 / .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgb(255 255 255 / .1); color: #f4f1ec; transition: transform .25s var(--ease-out, ease), border-color .25s; }
+.role { padding: 18px 20px; border-radius: 14px; background: #1a110d; border: 1px solid rgb(255 255 255 / .1); color: #f4f1ec; transition: transform .25s var(--ease-out, ease), border-color .25s; }
 .role:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / .22); }
 .role header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .role header i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
 .role h3 { margin: 0; font: 600 18px/1.25 var(--font-display); letter-spacing: -0.01em; color: #fff; }
-.role p { margin: 0; font-size: 15px; line-height: 1.5; color: rgb(244 241 236 / .85); }
+.role p { margin: 0; font-size: 15px; line-height: 1.5; color: rgb(244 241 236 / .94); }
 .role .role__get { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .08); font-size: 14px; color: #fff; }
 .role__get span { display: block; font: 500 11.5px/1.4 var(--font-mono); color: #dafa9c; margin-bottom: 2px; letter-spacing: .02em; }
 @media (max-width: 1023px) { .roles__cols { grid-template-columns: minmax(0, 1fr); } }
@@ -399,7 +403,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .iw__p { color: #dafa9c; }
 .iw__ok { display: flex; align-items: center; gap: 8px; color: #e4e7ea; }
 .iw__ok svg { width: 18px; height: 18px; flex: none; padding: 2px; border-radius: 50%; background: #dafa9c; fill: none; stroke: #0f0f0f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.iw__note { margin-top: 6px !important; padding: 10px 12px; border-radius: 10px; background: rgb(218 250 156 / .08); border: 1px solid rgb(218 250 156 / .25); color: #f4f1ec; }
+.iw__note { margin-top: 6px !important; padding: 10px 12px; border-radius: 10px; background: #272b26; border: 1px solid rgb(218 250 156 / .25); color: #f4f1ec; }
 .iw__note b { color: #dafa9c; }
 .iw__me { justify-self: end; max-width: 85%; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: #f2f2f0; color: #121314; line-height: 1.4; }
 .iw__bot { max-width: 92%; padding: 8px 12px; border-radius: 4px 14px 14px 14px; background: #262a30; color: #e9ecee; line-height: 1.45; }
@@ -408,7 +412,7 @@ button.pg-pause:focus-visible, button.loop-pause:focus-visible, button.ui-pause:
 .iw__file span { display: block; font: 500 12px/1.4 var(--font-mono); color: #f7b48a; margin-bottom: 2px; }
 .iw__acts { display: flex; gap: 8px; }
 .iw__acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #dafa9c; color: #0f0f0f; }
-.iw__acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+.iw__acts span + span { background: #2a2b2e; color: #e9ecee; }
 .js-seq [data-s] { opacity: 0; transform: translateY(5px); transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
 .js-seq [data-s].is-on { opacity: 1; transform: none; }
 .iw__type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
@@ -456,9 +460,24 @@ main > .hero.hero--centred > .wrap { height: auto; }
 .nav__logo { --eye-fill: #fff; --eye-pupil: #0f0f0f; }
 
 /* the learning loop plays only on screen, from the top each time you arrive */
-.loop:not(.is-live) *, .loop:not(.is-live) { animation-play-state: paused !important; }
+.loop:not(.is-live) *, .loop:not(.is-live) { animation: none !important; }
 .loop.is-reset *, .loop.is-reset { animation: none !important; }
 .h1-mark { display: inline-block; width: .82em; height: .82em; vertical-align: -0.1em; margin-right: .06em; }
 
 /* the logo holds still on hover (the old footer mark lifted; this one doesn't) */
 .sky__word .sky__mark { transform: translateY(.02em); transition: none; }
+
+/* Links: the kit's rest line and left-to-right ink line, drawn on a layer of their own so the text's own
+   background stays clear (contrast checkers read a currentColor background line as the text's ground).
+   Links inside a sentence can wrap, so they keep a plain underline that firms up on hover. */
+html:not([data-motion="off"]):not(.x-) :is(.link, .m-link, .footer ul a, .footer .link) { position: relative; background-image: none; }
+html:not([data-motion="off"]):not(.x-) :is(.link, .m-link, .footer ul a, .footer .link)::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat right 0 bottom 0 / 0% 100%, var(--m-rest, var(--line-strong));
+  transition: background-size var(--m-out) var(--m-ease);
+}
+html:not([data-motion="off"]):not(.x-) .link::before { right: calc(1em + var(--s-2)); }
+html:not([data-motion="off"]):not(.x-) :is(.footer ul a, .m-link--bare)::before { background: linear-gradient(currentColor, currentColor) no-repeat right 0 bottom 0 / 0% 100%; }
+html:not([data-motion="off"]):not(.x-) :is(.link, .m-link, .footer ul a, .footer .link):is(:hover, :focus-visible)::before { background-size: 100% 100%, auto; background-position: left 0 bottom 0, 0 0; transition-duration: var(--m-in); }
+html:not([data-motion="off"]):not(.x-) p a:not([class]) { background-image: none; text-decoration: underline 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
+html:not([data-motion="off"]):not(.x-) p a:not([class]):is(:hover, :focus-visible) { text-decoration-color: currentColor; transition-duration: var(--m-in); }
