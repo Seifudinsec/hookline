@@ -6,6 +6,9 @@ tags: [playbook]
 used_by: [strategist, copywriter, designer]
 sources:
   []
+structures: []
+formats: []
+needs: []
 confidence: high
 updated: 2026-12-18
 ---

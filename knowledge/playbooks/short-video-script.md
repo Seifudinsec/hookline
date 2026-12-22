@@ -6,6 +6,9 @@ tags: [playbook]
 used_by: [scriptwriter, critic]
 sources:
   []
+structures: [professional-script, short-form-skeleton, triple-loop]
+formats: [short-video-format]
+needs: [structure, hook]
 confidence: high
 updated: 2026-12-18
 ---

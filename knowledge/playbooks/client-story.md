@@ -6,6 +6,9 @@ tags: [playbook]
 used_by: [copywriter, scriptwriter, critic]
 sources:
   []
+structures: [triple-loop]
+formats: []
+needs: [structure]
 confidence: high
 updated: 2026-12-18
 ---

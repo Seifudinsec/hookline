@@ -6,6 +6,9 @@ tags: [playbook]
 used_by: [copywriter, critic]
 sources:
   []
+structures: [slay-post]
+formats: [linkedin-post-format]
+needs: [structure, hook]
 confidence: high
 updated: 2026-12-18
 ---
