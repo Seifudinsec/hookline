@@ -1,7 +1,7 @@
 {
   "name": "hookline",
   "description": "A full marketing team for Claude Code: nine role skills, a sourced knowledge base of 141 cards, and a learning engine that gets better with every post.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "Seifudinsec", "url": "https://github.com/Seifudinsec" },
   "homepage": "https://seifudinsec.github.io/hookline/",
   "repository": "https://github.com/Seifudinsec/hookline",
