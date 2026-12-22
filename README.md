@@ -16,7 +16,7 @@ Your post results then teach the team what works for your audience.</p>
 </p>
 
 <p align="center">
-  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-dafa9c?style=flat-square">
+  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-dafa9c?style=flat-square">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0f0f0f?style=flat-square">
   <img alt="Python 3.10 or newer" src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square">
@@ -52,7 +52,9 @@ On Claude Code older than 2.1.275 it takes two commands: `/plugin marketplace ad
 
 **2. Say hi.** Open your project and type `hi`. Claude sees that setup hasn't run and offers to do it. Setup takes about two minutes, makes a `hookline/` folder in your project for your brand, jobs, results and lessons, and ends with `SETUP: READY`. Plugin updates never touch that folder.
 
-**3. Ask for something.**
+**3. Let it get to know you.** On the first job Hookline runs onboarding (`/hookline:onboard`). It asks for your website, LinkedIn page, brand book, logos and the posts you're proud of, studies your company and two or three competitors, and fills in your brand files and company cards. You approve a company profile PDF before anything gets written, so nothing sounds generic.
+
+**4. Ask for something.**
 
 ```
 A LinkedIn post for finance leads about our new invoicing feature.
@@ -76,12 +78,13 @@ claude
 
 | You want | You get |
 |---|---|
-| A LinkedIn post | The post, three other hooks, a source for every claim and the critic's scorecard |
+| A LinkedIn post | The post, three other hooks, a source for every claim and the critic's scorecard, all in one PDF to approve |
 | A carousel | Slide text and a built carousel in your brand, checked at phone size |
 | A video | A script and a checked `BRIEF.md` for whoever makes your videos |
 | A campaign | A one-page diagnosis, the message, an offer, a calendar and how to measure it |
 | A content plan | A month's calendar with a deliberate test built in |
 | To know what's working | Lessons from your own results, with a confidence level |
+| To set it up for your company | `/hookline:onboard`: your brand files and company cards from your own material, with a profile to approve |
 | To teach it something | Give it a video, PDF, article or link; it studies it and adds what's useful |
 
 ## How it works
@@ -108,6 +111,16 @@ Each role is a Claude Code skill. In the plugin you can call any of them directl
 | Planner | `/hookline:planner` | Calendars and series, with deliberate tests |
 | Analyst | `/hookline:analyst` | Logs results and feedback; says what to repeat or stop |
 
+### Built from the knowledge base
+
+Every role works from the knowledge base, never from Claude's general habits. A script uses one of the structures its playbook names, a hook is one of the named hook types, and a carousel follows the carousel format card. Each draft opens with a "Built from" block listing the cards it used, `tools/kb_check.py` checks every one exists, and the critic fails a draft that invented its own shape.
+
+When no card covers a job, the team stops and says so. The researcher studies people who are excellent at that kind of work and writes new cards; you approve them, and the job carries on from those cards. Only the researcher goes outside the knowledge base, for facts and to fill gaps.
+
+### One PDF to approve
+
+Each job ends with `work/<job>/<job>-for-approval.pdf`: the angle, the drafts, the other hooks, the sources and the critic's verdict in one readable document, in your brand's colours and logo. The cover shows the verdict and anything still failing. The Markdown files stay where they are. `tools/job_pdf.py` prints it through Chrome, Edge or Chromium; with none of them it saves an HTML page you can print.
+
 ### How it learns
 
 Everything the team does is logged as an event: drafts, the critic's checks, your verdicts, post results and new sources. `tools/learn.py evaluate` turns that evidence into lesson cards.
@@ -121,7 +134,7 @@ The rules and their reasons are in [the architecture notes](docs/ARCHITECTURE.md
 
 ## Make it yours
 
-Fill in the six files in `brand/`. Every role reads them before writing, and they win over any framework.
+Onboarding (`/hookline:onboard`) fills in the six files in `brand/` from your own material, plus `brand/tokens.json` for the PDF's colours, fonts and logo. You can also edit them by hand. Every role reads them before writing, and they win over any framework.
 
 | File | What goes in it |
 |---|---|
@@ -149,16 +162,16 @@ Fill in the six files in `brand/`. Every role reads them before writing, and the
 ## Project layout
 
 ```
-.claude/skills/     the nine roles, plus /hookline
+.claude/skills/     the nine roles, onboarding and /hookline
 knowledge/          the knowledge base, one idea per card, each with its source
 brand/              your brand (the only folder you need to change)
-tools/              learn.py (learning engine), ingest.py, brief_check.py, index.py, card.py
+tools/              learn.py (learning engine), ingest.py, kb_check.py, job_pdf.py, brand_state.py, brief_check.py, index.py, card.py
 tests/              the automated checks
 docs/               user guide, architecture and decision records
 site/               the website
 ```
 
-In the plugin, your own work lives in `hookline/` inside your project: `brand/`, `work/` (one folder per job), `learnings/` and the inbox.
+In the plugin, your own work lives in `hookline/` inside your project: `brand/`, `work/` (one folder per job), `learnings/`, the inbox and your company cards in `knowledge/company/`.
 
 ## Documentation
 

@@ -37,3 +37,13 @@ Before the owner pushes the export: read it once, run its tests, and decide whet
 
 ## Releases
 Update `CHANGELOG.md` with each meaningful change, newest first.
+
+## Checking the website's contrast
+The home page paints its section grounds on animated canvases and sets colours through the kit's variables, so a file scan can't see what is behind the text: it reports white on white where the page shows white on near black. Those file-scan reports are ignored for `site/index.html` (in `.impeccable/config.json`). Check contrast on the rendered page instead, at a desktop and a phone size, with the site served locally:
+
+```
+impeccable detect "http://127.0.0.1:4173/index.html" --viewport 1440x900
+impeccable detect "http://127.0.0.1:4173/index.html" --viewport 390x844
+```
+
+Both should report no `low-contrast` finding. `assets/effects/gallery.html` is the kit's own demo page, not part of the site, and is ignored too.
