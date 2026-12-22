@@ -52,3 +52,11 @@ def test_skills_call_tools_through_the_hookline_path():
     bare = [p for p in glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "SKILL.md"))
             if re.search(r"python3? tools/", open(p).read())]
     assert not bare, bare
+
+def test_session_sends_follow_ups_through_the_front_door(tmp_path):
+    out, _, _ = session(tmp_path)
+    assert "front door" in out.lower() and "follow-up" in out.lower()
+
+def test_session_reports_brand_state(tmp_path):
+    out, _, _ = session(tmp_path)
+    assert "Brand: placeholder" in out
