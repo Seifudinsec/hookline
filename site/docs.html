@@ -50,8 +50,8 @@
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="stylesheet" href="site.css?v=20">
-<link rel="stylesheet" href="docs.css?v=3">
+<link rel="stylesheet" href="site.css?v=29">
+<link rel="stylesheet" href="docs.css?v=7">
 </head>
 <body class="docs-page">
 <header class="nav">
@@ -84,18 +84,18 @@
             <a class="menu-card span-3" href="index.html#install">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" aria-hidden="true">
                 <div class="ui ui-panel ui-checks" data-ui="checklist">
-                  <div class="ui-checks__head"><div class="ui-title">Setup</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 3</div></div>
+                  <div class="ui-checks__head"><div class="ui-title">First run</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 3</div></div>
                   <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
                   <ul class="ui-checks__list">
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Plugin installed</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Workspace made</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Checks passed</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Company profile approved</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Drafts built from cards</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">One PDF to approve</span></li>
                   </ul>
                 </div>
               </div></div></div>
-              <span class="t-label">New in 0.2.0</span>
-              <strong>Plugin edition</strong>
-              <span>Your data stays in your project</span>
+              <span class="t-label">New in 0.3.0</span>
+              <strong>It learns your company first</strong>
+              <span>Then you approve each job from one PDF</span>
             </a>
           </div>
         </div>
@@ -166,6 +166,8 @@
           <li>runs its self-test and ends with <code>SETUP: READY</code>.</li>
         </ul>
         <p>If something needs you, such as installing Python, Claude gives short numbered steps and waits.</p>
+        <h3>Getting to know your company</h3>
+        <p>Before the first job, Hookline runs onboarding (<code>/hookline:onboard</code>) so nothing it writes sounds generic. It asks for your website, LinkedIn page, brand book, logos and two or three posts you're proud of, three things at a time. Then it studies your company and two or three competitors, fills in your brand files, writes company cards with a dated source for every fact, and shows you a company profile PDF. Correct anything, say yes, and the team starts. If your brand files are already filled in, it skips the questions and asks you to approve the profile.</p>
         <p>Every session after that opens with a short status: what the team has learned so far and anything waiting to be studied. Then it offers four things:</p>
         <ol class="steps">
           <li><b>Make something</b><span>A post, carousel, video script or campaign.</span></li>
@@ -182,11 +184,13 @@
         <ol class="flow">
           <li><b>Questions.</b> At most three, and only if the goal, audience or deadline isn't clear.</li>
           <li><b>The angle.</b> Five lines: who it's for, what they already know, the one message and why it's yours to say. Approve it or change it.</li>
-          <li><b>The draft.</b> After research and the critic's check you get the draft, three other hooks and the sources.</li>
-          <li><b>Your verdict.</b> Approve, edit or reject, and say why in a few words. The team learns from it.</li>
+          <li><b>The draft.</b> Built from the knowledge base: it opens with a short <b>Built from</b> list naming the playbook, structure and hook type it used, and the critic fails anything that invented its own shape.</li>
+          <li><b>The approval PDF.</b> <code>&lt;date&gt;-&lt;name&gt;-for-approval.pdf</code> in the job folder: the angle, drafts, other hooks, sources and the critic's verdict in one readable document, in your brand.</li>
+          <li><b>Your verdict.</b> Approve, edit or reject from the PDF, and say why in a few words. The team learns from it.</li>
           <li><b>Hand-off.</b> The final files are in <code>work/&lt;date&gt;-&lt;name&gt;/final/</code>. You post them.</li>
         </ol>
         <p>If the critic fails a draft twice, you see which checks failed and decide what happens next.</p>
+        <p>If no card in the knowledge base covers what you asked for, the team stops and tells you. The researcher studies people who are excellent at that kind of work and writes new cards; you approve them, and the job carries on from them. Every later job of that kind uses them too.</p>
       </section>
 
       <section id="team" aria-labelledby="h-team">
@@ -235,7 +239,7 @@
 
       <section id="brand" aria-labelledby="h-brand">
         <h2 id="h-brand"><span class="n">08</span>Use your own brand</h2>
-        <p>Fill in the files in <code>brand/</code>. Every role reads them before writing, and they win over any framework.</p>
+        <p>Onboarding (<code>/hookline:onboard</code>) fills in the files in <code>brand/</code> from your own material, and you can edit them by hand any time. Every role reads them before writing, and they win over any framework.</p>
         <div class="table"><table>
           <thead><tr><th scope="col">File</th><th scope="col">What goes in it</th></tr></thead>
           <tbody>
@@ -245,6 +249,7 @@
             <tr><td><code>proof.md</code></td><td>Claims you can defend, each with its evidence</td></tr>
             <tr><td><code>message-bank.md</code></td><td>Your customers' own words: pains, wants and objections</td></tr>
             <tr><td><code>contacts.md</code></td><td>Website, emails and links for end slides</td></tr>
+            <tr><td><code>tokens.json</code></td><td>Logo, colours and fonts for the approval PDF</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -252,9 +257,10 @@
       <section id="knowledge" aria-labelledby="h-knowledge">
         <h2 id="h-knowledge"><span class="n">09</span>The knowledge base</h2>
         <p><code>knowledge/</code> holds 141 cards: principles, frameworks, playbooks, formats, checklists, sources and a glossary. Each card is one idea in our own words, credited, with a date. A job loads only the cards its playbook names, and your own lessons beat general advice.</p>
+        <p>Every role works from these cards, never from Claude's general habits, and every draft lists the cards it was built from. Your company's own cards from onboarding, and any new cards from gap research, sit in <code>knowledge/company/</code> and <code>knowledge/added/</code> in your folder and are used only once you've approved them.</p>
         <p>Every card starts with the same fields:</p>
         <pre><code>id: question-hooks
-type: principle | framework | playbook | format | checklist | source | term | learning
+type: principle | framework | playbook | format | checklist | source | term | learning | company
 title: Plain title
 tags: [hook, linkedin]
 used_by: [copywriter, critic]
@@ -263,13 +269,14 @@ sources:
     url: https://...
     date: 2026-11
 confidence: high | medium | low
-updated: 2026-12-18</code></pre>
+updated: 2026-12-18
+status: approved</code></pre>
         <p><a class="link" href="https://github.com/Seifudinsec/hookline/tree/main/knowledge">Browse the knowledge base on GitHub</a></p>
       </section>
 
       <section id="commands" aria-labelledby="h-commands">
         <h2 id="h-commands"><span class="n">10</span>Commands</h2>
-        <p>Type <code>/hookline</code> any time for a one-screen summary: what Hookline does, the nine roles and the command for each, and these tools. In the plugin each role is <code>/hookline:&lt;role&gt;</code>, such as <code>/hookline:copywriter</code>; you rarely need them, because the front door calls the others.</p>
+        <p>Type <code>/hookline</code> any time for a one-screen summary: what Hookline does, the nine roles and the command for each, and these tools. In the plugin each role is <code>/hookline:&lt;role&gt;</code>, such as <code>/hookline:copywriter</code>; you rarely need them, because the front door calls the others. <code>/hookline:onboard</code> runs onboarding again when your company changes.</p>
         <p>Claude runs these for you. They're here for anyone who wants to look under the bonnet.</p>
         <div class="table"><table>
           <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -280,6 +287,9 @@ updated: 2026-12-18</code></pre>
             <tr><td><code>python3 tools/ingest.py &lt;file-or-url&gt;</code></td><td>Puts a file or link in the inbox (<code>--text</code> for pasted text, <code>--list</code> to see what's waiting)</td></tr>
             <tr><td><code>python3 tools/brief_check.py &lt;BRIEF.md&gt;</code></td><td>Checks a video brief; prints <code>BRIEF: READY</code> when it passes</td></tr>
             <tr><td><code>python3 tools/index.py</code></td><td>Rebuilds <code>knowledge/INDEX.md</code> after adding cards</td></tr>
+            <tr><td><code>python3 tools/kb_check.py &lt;draft.md&gt;</code></td><td>Checks a draft was built from the knowledge base; prints <code>KB: OK</code> when it was</td></tr>
+            <tr><td><code>python3 tools/job_pdf.py work/&lt;job&gt;</code></td><td>Makes the job's approval PDF; without Chrome, Edge or Chromium it saves a page to print</td></tr>
+            <tr><td><code>python3 tools/brand_state.py brand</code></td><td>Says whether your brand is a placeholder, a draft or approved</td></tr>
           </tbody>
         </table></div>
       </section>

@@ -18,7 +18,7 @@ def test_the_command_exists_and_only_a_person_starts_it():
 
 
 def test_it_lists_every_role():
-    roles = [d for d in os.listdir(SKILLS) if d != "hookline" and os.path.isfile(os.path.join(SKILLS, d, "SKILL.md"))]
+    roles = [d for d in os.listdir(SKILLS) if d not in ("hookline", "onboard") and os.path.isfile(os.path.join(SKILLS, d, "SKILL.md"))]
     assert len(roles) == 9
     for r in roles:
         assert f"/hookline:{r}" in card(), r
@@ -32,3 +32,8 @@ def test_it_lists_every_tool_command():
 
 def test_it_follows_the_house_style():
     assert "—" not in card() and "–" not in card()
+
+
+def test_it_offers_onboarding_and_the_new_tools():
+    for cmd in ["/hookline:onboard", "tools/job_pdf.py", "tools/kb_check.py", "tools/brand_state.py"]:
+        assert cmd in card(), cmd

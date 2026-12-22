@@ -11,6 +11,7 @@ For anyone in marketing, sales or leadership. You don't need to know how it work
    - installs the speech tools used to learn from videos (optional, about 500 MB),
    - runs the self-test, and ends with **SETUP: READY**.
 5. If something needs you (for example installing Python), Claude gives short numbered steps and waits.
+6. **Onboarding** (`/hookline:onboard`) runs before the first job. Claude asks for your website, LinkedIn page, brand book, logos and two or three posts you're proud of, three things at a time. It studies your company and two or three competitors, fills in the brand files and writes company cards, then shows you a company profile PDF. Correct anything, say yes, and the team starts. If the brand files are already filled in, it skips the questions and just asks you to approve the profile.
 
 ## 2. Every session
 Claude opens with a short status: setup state, what the team has learned so far, and anything waiting to be studied. Then it offers:
@@ -23,9 +24,10 @@ Claude opens with a short status: setup state, what the team has learned so far,
 Just say it: "A LinkedIn post for heads of IT at Tier 2 banks about why AI pilots stall." What happens:
 1. **Questions** (at most three) if the goal, audience or deadline aren't clear.
 2. **The angle**, in five lines: who it's for, what they already know, the one message, why it's ours. Say yes or change it.
-3. **The drafts**, after research and the critic's check. You see the draft, three alternative hooks and the sources.
-4. **Your verdict**: approve, edit or reject. Say why in a few words; the team learns from it.
-5. **Hand-off**: the final files are in `work/<date>-<name>/final/`. You post them.
+3. **The drafts**, after research and the critic's check. Every draft is built from the knowledge base: it opens with a short "Built from" list naming the playbook, structure and hook type it used. If no card covers what you asked for, the team stops and says so; the researcher studies people who do it well, you approve the new cards, and the job carries on.
+4. **The approval PDF**: `work/<date>-<name>/<date>-<name>-for-approval.pdf` holds everything for the job in one readable document, with the critic's verdict on the cover.
+5. **Your verdict**: approve, edit or reject, from the PDF. Say why in a few words; the team learns from it.
+6. **Hand-off**: the final files are in `work/<date>-<name>/final/`. You post them.
 
 ## 4. Videos
 Ask for a video the same way. The scriptwriter writes the script and a brief, the brief checker confirms it's complete and sourced, and you take it to the video studio: open the studio and say "make a video from this brief" with the file. The studio does recording and the build. Voice-overs are always a real person.

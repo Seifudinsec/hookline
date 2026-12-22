@@ -6,6 +6,9 @@ tags: [playbook]
 used_by: [designer, copywriter, critic]
 sources:
   []
+structures: []
+formats: [linkedin-carousel-format]
+needs: [hook]
 confidence: high
 updated: 2026-12-18
 ---

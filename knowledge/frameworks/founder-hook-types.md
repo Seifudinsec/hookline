@@ -11,6 +11,7 @@ sources:
   - name: Reel R23 (creator reel, Downloads/marketting learn from videos)
     url: research/reels/transcripts/R23.json
     date: 2026-12
+options: [identity-framing, problem-and-solution, contrarian-take, percentile-ladder, a-versus-b, vulnerability, relevant-question, curiosity-gap, credibility, borrowed-authority]
 confidence: medium
 updated: 2026-12-18
 ---

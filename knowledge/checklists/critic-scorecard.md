@@ -14,6 +14,11 @@ updated: 2026-12-18
 
 The critic scores every draft before a person sees it. Each line is pass or fail; any fail goes back with a one-line reason.
 
+## Built from the knowledge base
+- [ ] `kb-playbook`: the draft opens with a Built from block, the playbook for the job was followed, and `kb_check.py` says `KB: OK`.
+- [ ] `kb-structure`: the structure is one the playbook names, and the headings are that card's beats in order.
+- [ ] `kb-hook-type`: every hook, including the alternatives, is a named type from a card ([[founder-hook-types]]).
+
 ## Hook
 - [ ] The topic is clear within the first sentence ([[triple-hook]]).
 - [ ] There's a reason to keep reading or watching.
