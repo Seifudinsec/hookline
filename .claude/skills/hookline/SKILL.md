@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # /hookline
 
-Print the card below as it is, in one message. Then ask which of the four starting points the person wants. If the session status says setup isn't done, say so above the card and offer to run setup first.
+Print the card below as it is, in one message. Then ask which of the four starting points the person wants. If the session status says setup isn't done, say so above the card and offer to run setup first. If it says `Brand: placeholder` or `Brand: draft`, offer onboarding (`/hookline:onboard`) before anything else.
 
 Inside the plugin each role is called `/hookline:<role>`. In a cloned team folder, drop the `hookline:` part (`/copywriter`). If the person runs a tool from this card, run it the way the skills do (`"$HL_PY" "$HOOKLINE/tools/..."`); never ask them to type it.
 
@@ -15,6 +15,8 @@ Inside the plugin each role is called `/hookline:<role>`. In a cloned team folde
 ## Hookline: a marketing team for Claude Code
 
 Nine roles take a post, carousel, video script or campaign from brief to checked draft. You approve, edit or reject; you post. Share your results a week later and the team learns what works for your audience: a lesson needs a 20% lead over at least 3 posts on each side.
+
+**First run.** Hookline gets to know your company before it writes anything: your website, LinkedIn page, brand book, logos and best posts. You approve the company profile, then every draft is built from it and from the knowledge base, and each job ends in one PDF to approve.
 
 **Start here.** Just say what you need, the way you'd brief a colleague. The front door asks at most three questions and runs the rest.
 
@@ -36,6 +38,7 @@ Nine roles take a post, carousel, video script or campaign from brief to checked
 | `/hookline:critic` | Scores every draft against the scorecard before you see it |
 | `/hookline:planner` | Calendars and series, with deliberate tests |
 | `/hookline:analyst` | Logs results and feedback; says what to repeat or stop |
+| `/hookline:onboard` | Gets to know your company first: brand book, logos, website, competitors; ends with a profile to approve |
 
 ### Tools (Claude runs these for you)
 
@@ -48,6 +51,9 @@ Nine roles take a post, carousel, video script or campaign from brief to checked
 | `tools/ingest.py` | Puts a file, link or pasted text in the inbox to study |
 | `tools/brief_check.py` | Checks a video brief; prints BRIEF: READY when it passes |
 | `tools/index.py` | Rebuilds the knowledge index after cards are added |
+| `tools/kb_check.py` | Checks a draft was built from the knowledge base; prints KB: OK |
+| `tools/job_pdf.py` | Makes the job's approval PDF: every document in one readable file |
+| `tools/brand_state.py` | Says whether your brand is a placeholder, a draft or approved |
 
 ### What it never does
 

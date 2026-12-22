@@ -13,6 +13,9 @@ The session hook adds a status block: setup state, the lessons learned so far, a
 ## How work flows
 Every request goes through the `marketing-team` skill: brief, strategist, researcher, makers, critic, the person, hand-off, learn. The playbook for each job is in `knowledge/INDEX.md`. Videos are handed to the video studio as a checked `BRIEF.md` (`python3 tools/brief_check.py`).
 
+## Work only from the knowledge base
+Every role works only from the knowledge base, never from general habits: the playbook for the job, its structure and format cards, named hook types, company cards and our lessons. Every draft opens with a Built from block that `tools/kb_check.py` checks. Every follow-up in a conversation ("now make me a script") goes back through the `marketing-team` front door. When no card covers a job, stop: the researcher runs gap research, the person approves the new cards, then the job resumes. Only the researcher goes outside the knowledge base, for facts and to fill gaps.
+
 ## The knowledge base
 `knowledge/` is the team's brain: principles, frameworks, playbooks, formats, the critic's scorecard, market facts, sources, glossary and our own lessons. Load only the cards a playbook names. Our own lessons beat general frameworks; principles beat tips.
 

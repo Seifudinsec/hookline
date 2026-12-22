@@ -16,4 +16,19 @@ Load: `knowledge/principles/`, `knowledge/frameworks/positioning-dunford.md`, `i
 6. **Content type and playbook** to use, and why.
 For campaigns, follow `knowledge/playbooks/campaign-plan.md` instead, starting with the one-page diagnosis.
 
+## Works from
+Work only from the knowledge base: each line of the angle names the card it rests on (for example the audience from [[category-entry-points]], the idea check from [[idea-value-matrix]]). Company facts come from `brand/` and the company cards in `knowledge/company/`. If the job needs a structure, format or hook type with no card, stop, tell the person in one line, and hand it to the researcher for gap research (see the front door). Never invent one.
+
+Start every output with a Built from block, card ids only:
+```
+Built from:
+- playbook: <id>
+- structure: <id>
+- hook: <hook type id>
+- format: <id>
+- cards: <ids>
+- lessons: <ids>
+```
+Leave out lines that don't apply. Then check it: `python3 "${HOOKLINE:-.}/tools/kb_check.py" <file>` must print `KB: OK` before the critic sees it.
+
 Show the person the angle in five lines and get a yes before the makers start.
